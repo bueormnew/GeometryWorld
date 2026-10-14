@@ -1,0 +1,5 @@
+{
+  "api_url": "http://127.0.0.1:8000/api",
+  "remote_api_url": "http://145.79.2.196:8000/api",
+  "auto_start_local_server": true
+}

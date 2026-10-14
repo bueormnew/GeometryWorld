@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "La Ópera de Sídney tiene cubiertas esféricas. Si el radio de una cúpula es 4 m, ¿cuánto vale la superficie esférica completa 4π·r²? (Usa π ≈ 3)"
+options = Array[String](["24 m²", "48 m²", "192 m²", "96 m²"])
+correct_indices = Array[int]([2])
+question_type = 0
+time_limit = 30.0
+image = null
+feedback_correct = "¡Correcto! 4π·r² ≈ 4 × 3 × 16 = 192 m²."
+feedback_incorrect = "Incorrecto. Superficie esférica = 4π·r² ≈ 4 × 3 × 4² = 4 × 3 × 16 = 192 m²."
+geometry_topic = "superficie esférica"
+difficulty = 3

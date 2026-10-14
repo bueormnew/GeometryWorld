@@ -1,0 +1,475 @@
+[gd_scene load_steps=25 format=3 uid="uid://egypt_level_scene"]
+
+[ext_resource type="Script" path="res://scripts/levels/base_level.gd" id="1_base_level"]
+[ext_resource type="PackedScene" uid="uid://player_scene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://c6hud0001" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/question_panel.tscn" id="4_question_panel"]
+[ext_resource type="PackedScene" uid="uid://mummy_enemy_scene" path="res://scenes/enemies/mummy_enemy.tscn" id="5_mummy"]
+[ext_resource type="PackedScene" uid="uid://snake_enemy_scene" path="res://scenes/enemies/snake_enemy.tscn" id="6_snake"]
+[ext_resource type="PackedScene" uid="uid://coin_scene" path="res://scenes/collectibles/coin.tscn" id="7_coin"]
+[ext_resource type="PackedScene" uid="uid://key_scene" path="res://scenes/collectibles/key.tscn" id="8_key"]
+[ext_resource type="PackedScene" uid="uid://special_object_scene" path="res://scenes/collectibles/special_object.tscn" id="9_special"]
+[ext_resource type="PackedScene" uid="uid://question_activator_scene" path="res://scenes/questions/question_activator.tscn" id="10_activator"]
+[ext_resource type="PackedScene" uid="uid://escape_airplane_scene" path="res://scenes/levels/escape_airplane.tscn" id="11_airplane"]
+[ext_resource type="PackedScene" uid="uid://educational_sign_scene" path="res://scenes/collectibles/educational_sign.tscn" id="12_sign"]
+[ext_resource type="Script" path="res://scripts/levels/kill_zone.gd" id="13_kill_zone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/bg_egypt_real.png" id="14_bg"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/sand_tile_40.png" id="15_sand_tile"]
+
+[sub_resource type="RectangleShape2D" id="shape_solid_floor"]
+size = Vector2(8000, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_plat_240"]
+size = Vector2(240, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_plat_300"]
+size = Vector2(300, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_plat_400"]
+size = Vector2(400, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_plat_500"]
+size = Vector2(500, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_plat_800"]
+size = Vector2(800, 40)
+
+[sub_resource type="CircleShape2D" id="shape_checkpoint"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="shape_killzone"]
+size = Vector2(8400, 40)
+
+[sub_resource type="CircleShape2D" id="shape_goal"]
+radius = 30.0
+
+; =======================================================
+; EGYPT - Level 1 (Doubled Spacious World)
+; Viewport: 1280x720, Camera zoom 0.95
+; SolidFloor position: Y=600, height 40 -> Ground Surface Y=580
+; Platform height: 40px (collision box centered at Y, top surface at Y-20, bottom at Y+20)
+; Clearance under Low Platforms (Y=440, bottom Y=460): 580 - 460 = 120px (Player 92px fits with 28px headroom!)
+; All TextureRects use expand_mode=1 (EXPAND_IGNORE_SIZE) and stretch_mode=1 (STRETCH_TILE)
+; Visual dimensions MATCH Collision dimensions 100.0% EXACTLY!
+; =======================================================
+
+[node name="Egypt" type="Node2D"]
+script = ExtResource("1_base_level")
+par_time = 180.0
+level_id = "egypt"
+level_name = "Nivel 1"
+country_name = "Egipto"
+total_coins = 20
+total_keys = 2
+total_enemies = 4
+total_questions = 2
+music_track_path = "res://assets/audio/music/egypt.wav"
+
+; ===== FIXED BACKGROUND (CanvasLayer) =====
+[node name="BackgroundCanvas" type="CanvasLayer" parent="."]
+layer = -100
+
+[node name="BackgroundTexture" type="TextureRect" parent="BackgroundCanvas"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_bg")
+expand_mode = 1
+stretch_mode = 6
+
+; ===== SOLID CONTINUOUS GROUND FLOOR =====
+; Center Y=600, height 40 -> Top surface Y=580
+[node name="SolidFloor" type="StaticBody2D" parent="."]
+position = Vector2(3000, 600)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SolidFloor"]
+shape = SubResource("shape_solid_floor")
+
+[node name="TileVisual" type="TextureRect" parent="SolidFloor"]
+offset_left = -4000.0
+offset_top = -20.0
+offset_right = 4000.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; ===== SECTION 2 PLATFORMS (Spacious 120px Headroom) =====
+
+; Plat_2A: center Y=440, height 40 -> surface Y=420, bottom Y=460
+[node name="Plat_2A" type="StaticBody2D" parent="."]
+position = Vector2(1000, 440)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_2A"]
+shape = SubResource("shape_plat_300")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_2A"]
+offset_left = -150.0
+offset_top = -20.0
+offset_right = 150.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; Plat_2B: center Y=440, height 40 -> surface Y=420, bottom Y=460
+[node name="Plat_2B" type="StaticBody2D" parent="."]
+position = Vector2(1450, 440)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_2B"]
+shape = SubResource("shape_plat_400")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_2B"]
+offset_left = -200.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; Plat_2C: center Y=300, height 40 -> surface Y=280, bottom Y=320
+[node name="Plat_2C" type="StaticBody2D" parent="."]
+position = Vector2(1850, 300)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_2C"]
+shape = SubResource("shape_plat_300")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_2C"]
+offset_left = -150.0
+offset_top = -20.0
+offset_right = 150.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; ===== SECTION 3 GREAT PYRAMID PLATFORMS =====
+
+; Base: center Y=440, height 40 -> surface Y=420, bottom Y=460, width 800
+[node name="Plat_PyramidBase" type="StaticBody2D" parent="."]
+position = Vector2(2500, 440)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_PyramidBase"]
+shape = SubResource("shape_plat_800")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_PyramidBase"]
+offset_left = -400.0
+offset_top = -20.0
+offset_right = 400.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; Mid: center Y=300, height 40 -> surface Y=280, bottom Y=320, width 500
+[node name="Plat_PyramidMid" type="StaticBody2D" parent="."]
+position = Vector2(2500, 300)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_PyramidMid"]
+shape = SubResource("shape_plat_500")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_PyramidMid"]
+offset_left = -250.0
+offset_top = -20.0
+offset_right = 250.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; Top: center Y=160, height 40 -> surface Y=140, bottom Y=180, width 300
+[node name="Plat_PyramidTop" type="StaticBody2D" parent="."]
+position = Vector2(2500, 160)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_PyramidTop"]
+shape = SubResource("shape_plat_300")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_PyramidTop"]
+offset_left = -150.0
+offset_top = -20.0
+offset_right = 150.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; ===== SECTION 4 OASIS PLATFORM =====
+
+[node name="Plat_4A" type="StaticBody2D" parent="."]
+position = Vector2(3500, 440)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_4A"]
+shape = SubResource("shape_plat_400")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_4A"]
+offset_left = -200.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; ===== SECTION 5 TEMPLE RUINS PLATFORMS =====
+
+[node name="Plat_5A" type="StaticBody2D" parent="."]
+position = Vector2(4300, 440)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_5A"]
+shape = SubResource("shape_plat_300")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_5A"]
+offset_left = -150.0
+offset_top = -20.0
+offset_right = 150.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Plat_5B" type="StaticBody2D" parent="."]
+position = Vector2(4700, 300)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_5B"]
+shape = SubResource("shape_plat_300")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_5B"]
+offset_left = -150.0
+offset_top = -20.0
+offset_right = 150.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Plat_5C" type="StaticBody2D" parent="."]
+position = Vector2(5000, 160)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_5C"]
+shape = SubResource("shape_plat_240")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_5C"]
+offset_left = -120.0
+offset_top = -20.0
+offset_right = 120.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; ===== SECTION 6 RUNWAY PLATFORM =====
+
+[node name="Plat_6A" type="StaticBody2D" parent="."]
+position = Vector2(5400, 440)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plat_6A"]
+shape = SubResource("shape_plat_240")
+
+[node name="TileVisual" type="TextureRect" parent="Plat_6A"]
+offset_left = -120.0
+offset_top = -20.0
+offset_right = 120.0
+offset_bottom = 20.0
+texture = ExtResource("15_sand_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; ===== PLAYER (FEET AT GROUND SURFACE Y=580) =====
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(150, 580)
+; El suelo termina en X=7000; dejar margen para el avión sin salir del mapa.
+max_world_x = 6950.0
+
+; ===== HUD =====
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+; ===== QUESTION PANEL =====
+[node name="QuestionPanel" parent="." instance=ExtResource("4_question_panel")]
+
+; ===== CHECKPOINTS =====
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Checkpoint1" type="Area2D" parent="Checkpoints"]
+position = Vector2(3100, 580)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Checkpoint1"]
+shape = SubResource("shape_checkpoint")
+
+[node name="Checkpoint2" type="Area2D" parent="Checkpoints"]
+position = Vector2(4900, 580)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Checkpoint2"]
+shape = SubResource("shape_checkpoint")
+
+; ===== QUESTION TRIGGERS (backward compat) =====
+[node name="QuestionTriggers" type="Node2D" parent="."]
+
+; ===== QUESTION ACTIVATORS =====
+[node name="QuestionActivators" type="Node2D" parent="."]
+
+[node name="QuestionActivator1" parent="QuestionActivators" instance=ExtResource("10_activator")]
+position = Vector2(1900, 580)
+question_index = 0
+
+[node name="QuestionActivator2" parent="QuestionActivators" instance=ExtResource("10_activator")]
+position = Vector2(4400, 580)
+question_index = 1
+
+; ===== ENEMIES =====
+; Mummy1 patrols Pyramid Base top surface (surface Y=420)
+; Mummy feet sit on Y=420 -> 100% on top of platform surface!
+; Mummy2 & Snakes sit on SolidFloor top surface (Y=580)
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Snake1" parent="Enemies" instance=ExtResource("6_snake")]
+position = Vector2(1200, 580)
+
+[node name="Mummy1" parent="Enemies" instance=ExtResource("5_mummy")]
+position = Vector2(2500, 420)
+patrol_point_a = Vector2(2200, 420)
+patrol_point_b = Vector2(2800, 420)
+
+[node name="Snake2" parent="Enemies" instance=ExtResource("6_snake")]
+position = Vector2(4600, 580)
+
+[node name="Mummy2" parent="Enemies" instance=ExtResource("5_mummy")]
+position = Vector2(4000, 580)
+patrol_point_a = Vector2(3800, 580)
+patrol_point_b = Vector2(4200, 580)
+
+; ===== COLLECTIBLES =====
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="Coin1" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(300, 540)
+
+[node name="Coin2" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(450, 540)
+
+[node name="Coin3" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(600, 540)
+
+[node name="Coin4" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(1000, 370)
+
+[node name="Coin5" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(1450, 370)
+
+[node name="Coin6" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(1750, 230)
+
+[node name="Coin7" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(1600, 540)
+
+[node name="Coin8" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(2200, 370)
+
+[node name="Coin9" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(2800, 370)
+
+[node name="Coin10" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(2350, 230)
+
+[node name="Coin11" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(2650, 230)
+
+[node name="Coin12" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(2380, 90)
+
+[node name="Coin13" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(3300, 540)
+
+[node name="Coin14" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(3500, 370)
+
+[node name="Coin15" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(3700, 540)
+
+[node name="Coin16" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(4300, 370)
+
+[node name="Coin17" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(4700, 230)
+
+[node name="Coin18" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(5100, 100)
+
+[node name="Coin19" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(5400, 370)
+
+[node name="Coin20" parent="Collectibles" instance=ExtResource("7_coin")]
+position = Vector2(5600, 540)
+
+[node name="Key1" parent="Collectibles" instance=ExtResource("8_key")]
+position = Vector2(1850, 230)
+
+[node name="Key2" parent="Collectibles" instance=ExtResource("8_key")]
+position = Vector2(5000, 100)
+
+; Special Object on Pyramid Top (surface Y=140, object floats at Y=90)
+[node name="SpecialObject1" parent="Collectibles" instance=ExtResource("9_special")]
+position = Vector2(2500, 90)
+
+; ===== EDUCATIONAL SIGNS =====
+[node name="EducationalSigns" type="Node2D" parent="."]
+
+[node name="Sign1" parent="EducationalSigns" instance=ExtResource("12_sign")]
+position = Vector2(350, 580)
+sign_title = "¡Bienvenido a Egipto!"
+sign_content = "Las Pirámides de Guiza se construyeron con bloques en forma de cuadriláteros. ¡La geometría ha existido por miles de años!"
+
+[node name="Sign2" parent="EducationalSigns" instance=ExtResource("12_sign")]
+position = Vector2(3200, 580)
+sign_title = "Propiedades de Cuadriláteros"
+sign_content = "Un cuadrilátero es un polígono de 4 lados y 4 vértices. Los rectángulos y cuadrados son cuadriláteros especiales con ángulos de 90°."
+
+[node name="Sign3" parent="EducationalSigns" instance=ExtResource("12_sign")]
+position = Vector2(5200, 580)
+sign_title = "Circunferencia y Círculo"
+sign_content = "La circunferencia es una curva cerrada donde todos los puntos equidistan del centro. El radio es esa distancia."
+
+; ===== ESCAPE AIRPLANE =====
+[node name="EscapeAirplane" parent="." instance=ExtResource("11_airplane")]
+position = Vector2(5800, 580)
+
+; ===== GOAL (backward compat, off-screen) =====
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(9999, 9999)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("shape_goal")
+
+; ===== KILL ZONE =====
+[node name="KillZone" type="Area2D" parent="."]
+position = Vector2(3000, 900)
+script = ExtResource("13_kill_zone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("shape_killzone")

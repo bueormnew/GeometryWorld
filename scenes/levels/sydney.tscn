@@ -1,0 +1,494 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/egypt.tscn" id="1_template"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/levels/bg_sydney_real.jpg" id="2_background"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kangaroo_enemy.tscn" id="3_kangaroo"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spider_enemy.tscn" id="4_spider"]
+[ext_resource type="PackedScene" path="res://scenes/collectibles/coin.tscn" id="6_coin"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/sand_tile_40.png" id="7_tile"]
+[ext_resource type="Script" path="res://scripts/levels/kill_zone.gd" id="8_kill"]
+
+[sub_resource type="RectangleShape2D" id="GroundExtension"]
+size = Vector2(2000, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformWide"]
+size = Vector2(280, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformSmall"]
+size = Vector2(160, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformMed"]
+size = Vector2(220, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformLong"]
+size = Vector2(360, 40)
+
+[sub_resource type="RectangleShape2D" id="KillExtension"]
+size = Vector2(2200, 80)
+
+; ============================================================
+; SYDNEY — Nivel 5
+; Suelo: Y=600 → superficie Y=580 → monedas Y=540
+; Plat Y=440 → superficie Y=420 → monedas Y=390
+; Plat Y=300 → superficie Y=280 → monedas Y=250
+; Plat Y=160 → superficie Y=140 → monedas Y=110
+; ============================================================
+[node name="Sydney" instance=ExtResource("1_template")]
+par_time = 210.0
+level_id = "sydney"
+level_name = "Nivel 5"
+country_name = "Sídney"
+total_coins = 34
+total_keys = 2
+total_enemies = 11
+total_questions = 2
+music_track_path = "res://assets/audio/music/australia.wav"
+
+[node name="BackgroundTexture" parent="BackgroundCanvas" index="0"]
+texture = ExtResource("2_background")
+
+[node name="SolidFloor" parent="." index="0"]
+
+[node name="TileVisual" parent="SolidFloor" index="1"]
+texture = ExtResource("7_tile")
+
+[node name="Player" parent="." index="15"]
+position = Vector2(200, 580)
+max_world_x = 9350.0
+
+; === Plataformas heredadas reposicionadas ===
+; Plat_2A (700,440) ancho 300 → X 550–850, monedas Y=390
+[node name="Plat_2A" parent="." index="3"]
+position = Vector2(700, 440)
+
+[node name="TileVisual" parent="Plat_2A" index="1"]
+texture = ExtResource("7_tile")
+
+; Plat_2B (1100,300) ancho 400 → X 900–1300, monedas Y=250
+[node name="Plat_2B" parent="." index="4"]
+position = Vector2(1100, 300)
+
+[node name="TileVisual" parent="Plat_2B" index="1"]
+texture = ExtResource("7_tile")
+
+; Plat_2C (1500,440) ancho 300 → X 1350–1650, monedas Y=390
+[node name="Plat_2C" parent="." index="5"]
+position = Vector2(1500, 440)
+
+[node name="TileVisual" parent="Plat_2C" index="1"]
+texture = ExtResource("7_tile")
+
+; Plat_PyramidBase (2100,440) ancho 800 → X 1700–2500, monedas Y=390
+[node name="Plat_PyramidBase" parent="." index="6"]
+position = Vector2(2100, 440)
+
+[node name="TileVisual" parent="Plat_PyramidBase" index="1"]
+texture = ExtResource("7_tile")
+
+; Plat_PyramidMid (2500,300) ancho 500 → X 2250–2750, monedas Y=250
+[node name="Plat_PyramidMid" parent="." index="7"]
+position = Vector2(2500, 300)
+
+[node name="TileVisual" parent="Plat_PyramidMid" index="1"]
+texture = ExtResource("7_tile")
+
+; Plat_PyramidTop (2900,160) ancho 300 → X 2750–3050, monedas Y=110
+[node name="Plat_PyramidTop" parent="." index="8"]
+position = Vector2(2900, 160)
+
+[node name="TileVisual" parent="Plat_PyramidTop" index="1"]
+texture = ExtResource("7_tile")
+
+; Plat_4A (3500,440) ancho 400 → X 3300–3700, monedas Y=390
+[node name="Plat_4A" parent="." index="9"]
+position = Vector2(3500, 440)
+
+[node name="TileVisual" parent="Plat_4A" index="1"]
+texture = ExtResource("7_tile")
+
+; Plat_5A (4100,300) ancho 300 → X 3950–4250, monedas Y=250
+[node name="Plat_5A" parent="." index="10"]
+position = Vector2(4100, 300)
+
+[node name="TileVisual" parent="Plat_5A" index="1"]
+texture = ExtResource("7_tile")
+
+; Plat_5B (4600,440) ancho 300 → X 4450–4750, monedas Y=390
+[node name="Plat_5B" parent="." index="11"]
+position = Vector2(4600, 440)
+
+[node name="TileVisual" parent="Plat_5B" index="1"]
+texture = ExtResource("7_tile")
+
+; Plat_5C (5100,160) ancho 240 → X 4980–5220, monedas Y=110
+[node name="Plat_5C" parent="." index="12"]
+position = Vector2(5100, 160)
+
+[node name="TileVisual" parent="Plat_5C" index="1"]
+texture = ExtResource("7_tile")
+
+; Plat_6A (5700,300) ancho 240 → X 5580–5820, monedas Y=250
+[node name="Plat_6A" parent="." index="13"]
+position = Vector2(5700, 300)
+
+[node name="TileVisual" parent="Plat_6A" index="1"]
+texture = ExtResource("7_tile")
+
+; === Checkpoints ===
+[node name="Checkpoint1" parent="Checkpoints" index="0"]
+position = Vector2(3400, 580)
+
+[node name="Checkpoint2" parent="Checkpoints" index="1"]
+position = Vector2(6200, 580)
+
+; === Activadores de preguntas ===
+[node name="QuestionActivator1" parent="QuestionActivators" index="0"]
+position = Vector2(2300, 580)
+
+[node name="QuestionActivator2" parent="QuestionActivators" index="1"]
+position = Vector2(5500, 580)
+
+; === Enemigos base heredados de Egipto → ocultos fuera de pantalla ===
+; (Al heredar de egypt.tscn, los nodos hijos de Enemies son Snake1, Mummy1, Snake2, Mummy2)
+[node name="Snake1" parent="Enemies" index="0"]
+position = Vector2(-9999, -9999)
+
+[node name="Mummy1" parent="Enemies" index="1"]
+position = Vector2(-9999, -9999)
+
+[node name="Snake2" parent="Enemies" index="2"]
+position = Vector2(-9999, -9999)
+
+[node name="Mummy2" parent="Enemies" index="3"]
+position = Vector2(-9999, -9999)
+
+; === Enemigos propios de Sydney: canguros y arañas ===
+; Canguros: patrullan saltando en el suelo
+[node name="SydKangaroo1" parent="Enemies" index="4" instance=ExtResource("3_kangaroo")]
+position = Vector2(1000, 580)
+patrol_point_a = Vector2(800, 580)
+patrol_point_b = Vector2(1200, 580)
+
+; Arañas: quietas en plataforma, corren al detectar y vuelven al origen
+[node name="SydSpider1" parent="Enemies" index="5" instance=ExtResource("4_spider")]
+position = Vector2(2100, 420)
+
+[node name="SydKangaroo2" parent="Enemies" index="6" instance=ExtResource("3_kangaroo")]
+position = Vector2(3650, 580)
+patrol_point_a = Vector2(3450, 580)
+patrol_point_b = Vector2(3850, 580)
+
+[node name="SydSpider2" parent="Enemies" index="7" instance=ExtResource("4_spider")]
+position = Vector2(4600, 420)
+
+[node name="SydKangaroo3" parent="Enemies" index="8" instance=ExtResource("3_kangaroo")]
+position = Vector2(5100, 580)
+patrol_point_a = Vector2(4900, 580)
+patrol_point_b = Vector2(5300, 580)
+
+[node name="SydSpider3" parent="Enemies" index="9" instance=ExtResource("4_spider")]
+position = Vector2(5700, 260)
+
+[node name="SydKangaroo4" parent="Enemies" index="10" instance=ExtResource("3_kangaroo")]
+position = Vector2(6600, 580)
+patrol_point_a = Vector2(6400, 580)
+patrol_point_b = Vector2(6800, 580)
+
+[node name="SydSpider4" parent="Enemies" index="11" instance=ExtResource("4_spider")]
+position = Vector2(7200, 250)
+
+[node name="SydKangaroo5" parent="Enemies" index="12" instance=ExtResource("3_kangaroo")]
+position = Vector2(7900, 580)
+patrol_point_a = Vector2(7700, 580)
+patrol_point_b = Vector2(8100, 580)
+
+[node name="SydSpider5" parent="Enemies" index="13" instance=ExtResource("4_spider")]
+position = Vector2(8400, 420)
+
+[node name="SydKangaroo6" parent="Enemies" index="14" instance=ExtResource("3_kangaroo")]
+position = Vector2(8800, 580)
+patrol_point_a = Vector2(8600, 580)
+patrol_point_b = Vector2(9000, 580)
+
+; === Coin1–Coin8: alineadas con plataformas de Sydney ===
+[node name="Coin1" parent="Collectibles" index="0"]
+position = Vector2(320, 540)
+
+[node name="Coin2" parent="Collectibles" index="1"]
+position = Vector2(500, 540)
+
+; Plat_2A (700,440): monedas Y=390
+[node name="Coin3" parent="Collectibles" index="2"]
+position = Vector2(700, 390)
+
+; Plat_2B (1100,300): monedas Y=250
+[node name="Coin4" parent="Collectibles" index="3"]
+position = Vector2(1100, 250)
+
+; Plat_2C (1500,440): Key1 en 1500,390 → moneda desplazada
+[node name="Coin5" parent="Collectibles" index="4"]
+position = Vector2(1400, 390)
+
+; Plat_PyramidBase (2100,440): monedas Y=390
+[node name="Coin6" parent="Collectibles" index="5"]
+position = Vector2(2100, 390)
+
+; Plat_PyramidMid (2500,300): monedas Y=250
+[node name="Coin7" parent="Collectibles" index="6"]
+position = Vector2(2500, 250)
+
+; Plat_PyramidTop (2900,160): monedas Y=110
+[node name="Coin8" parent="Collectibles" index="7"]
+position = Vector2(2900, 110)
+
+; === Coin9–Coin20: heredadas de Egypt → override para Sydney ===
+[node name="Coin9" parent="Collectibles" index="8"]
+position = Vector2(3200, 540)
+
+; Plat_4A (3500,440): Y=390
+[node name="Coin10" parent="Collectibles" index="9"]
+position = Vector2(3500, 390)
+
+[node name="Coin11" parent="Collectibles" index="10"]
+position = Vector2(3750, 540)
+
+; Plat_5A (4100,300): Y=250
+[node name="Coin12" parent="Collectibles" index="11"]
+position = Vector2(4100, 250)
+
+[node name="Coin13" parent="Collectibles" index="12"]
+position = Vector2(4350, 540)
+
+; Plat_5B (4600,440): Y=390
+[node name="Coin14" parent="Collectibles" index="13"]
+position = Vector2(4600, 390)
+
+[node name="Coin15" parent="Collectibles" index="14"]
+position = Vector2(4850, 540)
+
+; Plat_5C (5100,160): Key2 en 5100,110 → moneda desplazada
+[node name="Coin16" parent="Collectibles" index="15"]
+position = Vector2(5000, 110)
+
+[node name="Coin17" parent="Collectibles" index="16"]
+position = Vector2(5350, 540)
+
+; Plat_6A (5700,300): Y=250
+[node name="Coin18" parent="Collectibles" index="17"]
+position = Vector2(5700, 250)
+
+[node name="Coin19" parent="Collectibles" index="18"]
+position = Vector2(5950, 540)
+
+[node name="Coin20" parent="Collectibles" index="19"]
+position = Vector2(6100, 540)
+
+; === Llaves: override posiciones heredadas de Egypt ===
+; Key1 sobre Plat_2C Sydney (1500,440): superficie Y=420 → Y=390 (visible sobre plataforma)
+[node name="Key1" parent="Collectibles" index="20"]
+position = Vector2(1500, 390)
+
+; Key2 sobre Plat_5C Sydney (5100,160): superficie Y=140 → Y=110
+[node name="Key2" parent="Collectibles" index="21"]
+position = Vector2(5100, 110)
+
+; === Objeto especial → cima más alta: Plat_PyramidTop (2900,160) ===
+[node name="SpecialObject1" parent="Collectibles" index="22"]
+position = Vector2(2900, 90)
+
+; === Carteles educativos ===
+[node name="Sign1" parent="EducationalSigns" index="0"]
+position = Vector2(420, 580)
+sign_title = "La Ópera de Sídney"
+sign_content = "Las conchas de la Ópera son segmentos esféricos. La superficie esférica se calcula con 4π·r². Esta figura es la base de la arquitectura moderna australiana."
+
+[node name="Sign2" parent="EducationalSigns" index="1"]
+position = Vector2(3700, 580)
+sign_title = "El Puente de la Bahía"
+sign_content = "El puente más famoso de Sídney tiene forma de arco parabólico. Una parábola es una curva con un eje de simetría; cada punto está igual de lejos del foco y la directriz."
+
+[node name="Sign3" parent="EducationalSigns" index="2"]
+position = Vector2(6500, 580)
+sign_title = "Ángulos y boomerangs"
+sign_content = "El boomerang tiene un ángulo central llamado diedro. Los ángulos se miden en grados: una vuelta completa son 360°. Un ángulo recto mide 90°."
+
+; === Extensión de suelo ===
+[node name="SydneyGroundExtension" type="StaticBody2D" parent="."]
+position = Vector2(8500, 600)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SydneyGroundExtension"]
+shape = SubResource("GroundExtension")
+
+[node name="TileVisual" type="TextureRect" parent="SydneyGroundExtension"]
+offset_left = -1000.0
+offset_top = -20.0
+offset_right = 1000.0
+offset_bottom = 20.0
+texture = ExtResource("7_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; === Plataformas sección extendida ===
+; SydneyPlatform1: (6400,440) ancho 360 → X 6220–6580, monedas Y=390
+[node name="SydneyPlatform1" type="StaticBody2D" parent="."]
+position = Vector2(6400, 440)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SydneyPlatform1"]
+shape = SubResource("PlatformLong")
+
+[node name="TileVisual" type="TextureRect" parent="SydneyPlatform1"]
+offset_left = -180.0
+offset_top = -20.0
+offset_right = 180.0
+offset_bottom = 20.0
+texture = ExtResource("7_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; SydneyPlatform2: (6900,300) ancho 160 → X 6820–6980, monedas Y=250
+[node name="SydneyPlatform2" type="StaticBody2D" parent="."]
+position = Vector2(6900, 300)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SydneyPlatform2"]
+shape = SubResource("PlatformSmall")
+
+[node name="TileVisual" type="TextureRect" parent="SydneyPlatform2"]
+offset_left = -80.0
+offset_top = -20.0
+offset_right = 80.0
+offset_bottom = 20.0
+texture = ExtResource("7_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; SydneyPlatform3: (7400,160) ancho 220 → X 7290–7510, monedas Y=110
+[node name="SydneyPlatform3" type="StaticBody2D" parent="."]
+position = Vector2(7400, 160)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SydneyPlatform3"]
+shape = SubResource("PlatformMed")
+
+[node name="TileVisual" type="TextureRect" parent="SydneyPlatform3"]
+offset_left = -110.0
+offset_top = -20.0
+offset_right = 110.0
+offset_bottom = 20.0
+texture = ExtResource("7_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; SydneyPlatform4: (7900,300) ancho 280 → X 7760–8040, monedas Y=250
+[node name="SydneyPlatform4" type="StaticBody2D" parent="."]
+position = Vector2(7900, 300)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SydneyPlatform4"]
+shape = SubResource("PlatformWide")
+
+[node name="TileVisual" type="TextureRect" parent="SydneyPlatform4"]
+offset_left = -140.0
+offset_top = -20.0
+offset_right = 140.0
+offset_bottom = 20.0
+texture = ExtResource("7_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; SydneyPlatform5: (8400,440) ancho 360 → X 8220–8580, monedas Y=390
+[node name="SydneyPlatform5" type="StaticBody2D" parent="."]
+position = Vector2(8400, 440)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SydneyPlatform5"]
+shape = SubResource("PlatformLong")
+
+[node name="TileVisual" type="TextureRect" parent="SydneyPlatform5"]
+offset_left = -180.0
+offset_top = -20.0
+offset_right = 180.0
+offset_bottom = 20.0
+texture = ExtResource("7_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; SydneyPlatform6: (8900,300) ancho 220 → X 8790–9010, monedas Y=250
+[node name="SydneyPlatform6" type="StaticBody2D" parent="."]
+position = Vector2(8900, 300)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SydneyPlatform6"]
+shape = SubResource("PlatformMed")
+
+[node name="TileVisual" type="TextureRect" parent="SydneyPlatform6"]
+offset_left = -110.0
+offset_top = -20.0
+offset_right = 110.0
+offset_bottom = 20.0
+texture = ExtResource("7_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; === KillZone extendida ===
+[node name="SydneyKillExtension" type="Area2D" parent="."]
+position = Vector2(8500, 900)
+script = ExtResource("8_kill")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SydneyKillExtension"]
+shape = SubResource("KillExtension")
+
+; === Monedas sección extendida (CoinSyd21–34) ===
+; SydneyPlatform1 (6400,440) Y=390
+[node name="CoinSyd21" parent="Collectibles" index="23" instance=ExtResource("6_coin")]
+position = Vector2(6250, 540)
+
+[node name="CoinSyd22" parent="Collectibles" index="24" instance=ExtResource("6_coin")]
+position = Vector2(6400, 390)
+
+[node name="CoinSyd23" parent="Collectibles" index="25" instance=ExtResource("6_coin")]
+position = Vector2(6550, 390)
+
+; SydneyPlatform2 (6900,300) Y=250
+[node name="CoinSyd24" parent="Collectibles" index="26" instance=ExtResource("6_coin")]
+position = Vector2(6900, 250)
+
+[node name="CoinSyd25" parent="Collectibles" index="27" instance=ExtResource("6_coin")]
+position = Vector2(7100, 540)
+
+; SydneyPlatform3 (7400,160) Y=110
+[node name="CoinSyd26" parent="Collectibles" index="28" instance=ExtResource("6_coin")]
+position = Vector2(7400, 110)
+
+[node name="CoinSyd27" parent="Collectibles" index="29" instance=ExtResource("6_coin")]
+position = Vector2(7650, 540)
+
+; SydneyPlatform4 (7900,300) Y=250
+[node name="CoinSyd28" parent="Collectibles" index="30" instance=ExtResource("6_coin")]
+position = Vector2(7900, 250)
+
+[node name="CoinSyd29" parent="Collectibles" index="31" instance=ExtResource("6_coin")]
+position = Vector2(8100, 540)
+
+; SydneyPlatform5 (8400,440) Y=390
+[node name="CoinSyd30" parent="Collectibles" index="32" instance=ExtResource("6_coin")]
+position = Vector2(8280, 390)
+
+[node name="CoinSyd31" parent="Collectibles" index="33" instance=ExtResource("6_coin")]
+position = Vector2(8400, 390)
+
+[node name="CoinSyd32" parent="Collectibles" index="34" instance=ExtResource("6_coin")]
+position = Vector2(8550, 390)
+
+; SydneyPlatform6 (8900,300) Y=250
+[node name="CoinSyd33" parent="Collectibles" index="35" instance=ExtResource("6_coin")]
+position = Vector2(8900, 250)
+
+[node name="CoinSyd34" parent="Collectibles" index="36" instance=ExtResource("6_coin")]
+position = Vector2(9000, 540)
+
+; === Avión de escape ===
+[node name="EscapeAirplane" parent="." index="41"]
+position = Vector2(9100, 580)

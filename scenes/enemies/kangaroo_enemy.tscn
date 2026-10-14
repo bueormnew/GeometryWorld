@@ -1,0 +1,95 @@
+[gd_scene load_steps=9 format=3 uid="uid://kangaroo_enemy_scene"]
+
+[ext_resource type="Script" path="res://scripts/enemies/kangaroo_enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/enemy_kangaroo.jpg" id="2_tex"]
+[ext_resource type="Shader" path="res://assets/materials/white_bg_remove.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_kangaroo"]
+shader = ExtResource("3_shader")
+shader_parameter/threshold = 0.85
+shader_parameter/softness = 0.05
+
+[sub_resource type="RectangleShape2D" id="col_main"]
+size = Vector2(36, 88)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kangaroo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": true,
+"name": &"patrol",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": true,
+"name": &"chase",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="det_circle"]
+radius = 260.0
+
+[sub_resource type="RectangleShape2D" id="stomp_rect"]
+size = Vector2(34, 16)
+
+[node name="KangarooEnemy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -44)
+shape = SubResource("col_main")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -44)
+scale = Vector2(0.051, 0.051)
+material = SubResource("ShaderMat_kangaroo")
+sprite_frames = SubResource("SpriteFrames_kangaroo")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(0, -44)
+shape = SubResource("det_circle")
+
+[node name="StompArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea"]
+position = Vector2(0, -90)
+shape = SubResource("stomp_rect")

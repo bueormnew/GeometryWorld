@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "¿Cuál es el área de un rectángulo con base 8 cm y altura 5 cm?"
+options = Array[String](["13 cm²", "26 cm²", "40 cm²", "45 cm²"])
+correct_indices = Array[int]([2])
+question_type = 0
+time_limit = 25.0
+image = null
+feedback_correct = "¡Correcto! El área del rectángulo es base × altura = 8 × 5 = 40 cm²."
+feedback_incorrect = "Incorrecto. El área se calcula como base × altura = 8 × 5 = 40 cm²."
+geometry_topic = "cálculo de áreas"
+difficulty = 2

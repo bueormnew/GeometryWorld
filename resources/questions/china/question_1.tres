@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "¿Cuántos lados tiene un pentágono?"
+options = Array[String](["4", "5", "6", "8"])
+correct_indices = Array[int]([1])
+question_type = 0
+time_limit = 20.0
+feedback_correct = "¡Correcto! Un pentágono tiene 5 lados."
+feedback_incorrect = "Un pentágono siempre tiene 5 lados."
+geometry_topic = "polígonos"
+difficulty = 2

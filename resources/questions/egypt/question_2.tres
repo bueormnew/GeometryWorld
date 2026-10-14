@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "¿Cuál es la característica principal de un círculo?"
+options = Array[String](["Tiene 4 lados iguales", "Todos sus puntos están a la misma distancia del centro", "Tiene 3 ángulos", "Tiene lados rectos"])
+correct_indices = Array[int]([1])
+question_type = 0
+time_limit = 20.0
+image = null
+feedback_correct = "¡Correcto! Un círculo se define porque todos sus puntos están a la misma distancia del centro (radio)."
+feedback_incorrect = "Incorrecto. La respuesta correcta es que todos sus puntos están a la misma distancia del centro."
+geometry_topic = "propiedades de círculos"
+difficulty = 1

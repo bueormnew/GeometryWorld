@@ -1,0 +1,284 @@
+[gd_scene load_steps=7 format=3 uid="uid://csettings001"]
+
+[ext_resource type="Script" path="res://scripts/menus/settings.gd" id="1_settings"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/menu_background.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_back_normal.png" id="3_back_n"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_back_pressed.png" id="4_back_p"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/settings_panel_bg.png" id="5_panel_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_minus.png" id="6_minus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_plus.png" id="7_plus"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackButton" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -94.0
+offset_right = 94.0
+offset_bottom = -30.0
+grow_vertical = 0
+pivot_offset = Vector2(32, 32)
+texture_normal = ExtResource("3_back_n")
+texture_pressed = ExtResource("4_back_p")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PanelBackground" type="NinePatchRect" parent="."]
+custom_minimum_size = Vector2(740, 630)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -370.0
+offset_top = -315.0
+offset_right = 370.0
+offset_bottom = 315.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_panel_bg")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="MainLayout" type="VBoxContainer" parent="PanelBackground"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="PanelBackground/MainLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = "CONFIGURACIÓN"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="PanelBackground/MainLayout"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+
+[node name="RowFullscreen" type="HBoxContainer" parent="PanelBackground/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="FullscreenLabel" type="Label" parent="PanelBackground/MainLayout/RowFullscreen"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Pantalla Completa:"
+
+[node name="BtnFullscreenToggle" type="TextureButton" parent="PanelBackground/MainLayout/RowFullscreen"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 55)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RowCharacter" type="HBoxContainer" parent="PanelBackground/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CharacterLabel" type="Label" parent="PanelBackground/MainLayout/RowCharacter"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Personaje:"
+
+[node name="CharacterButtonsContainer" type="HBoxContainer" parent="PanelBackground/MainLayout/RowCharacter"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnCharacterBoy" type="Button" parent="PanelBackground/MainLayout/RowCharacter/CharacterButtonsContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(115, 48)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "👦 Chico"
+
+[node name="BtnCharacterGirl" type="Button" parent="PanelBackground/MainLayout/RowCharacter/CharacterButtonsContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(115, 48)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "👧 Chica"
+
+[node name="RowMusic" type="HBoxContainer" parent="PanelBackground/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="MusicLabel" type="Label" parent="PanelBackground/MainLayout/RowMusic"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Volumen Música:"
+
+[node name="BtnMusicDec" type="TextureButton" parent="PanelBackground/MainLayout/RowMusic"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+texture_normal = ExtResource("6_minus")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MusicProgressRect" type="TextureRect" parent="PanelBackground/MainLayout/RowMusic"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnMusicInc" type="TextureButton" parent="PanelBackground/MainLayout/RowMusic"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+texture_normal = ExtResource("7_plus")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MusicValueLabel" type="Label" parent="PanelBackground/MainLayout/RowMusic"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 1
+
+[node name="RowSfx" type="HBoxContainer" parent="PanelBackground/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SfxLabel" type="Label" parent="PanelBackground/MainLayout/RowSfx"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Volumen Efectos:"
+
+[node name="BtnSfxDec" type="TextureButton" parent="PanelBackground/MainLayout/RowSfx"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+texture_normal = ExtResource("6_minus")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SfxProgressRect" type="TextureRect" parent="PanelBackground/MainLayout/RowSfx"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnSfxInc" type="TextureButton" parent="PanelBackground/MainLayout/RowSfx"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 2
+texture_normal = ExtResource("7_plus")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SfxValueLabel" type="Label" parent="PanelBackground/MainLayout/RowSfx"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "100%"
+horizontal_alignment = 1
+
+[node name="SpacerBottom" type="Control" parent="PanelBackground/MainLayout"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="RowExtraButtons" type="HBoxContainer" parent="PanelBackground/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="BtnStatistics" type="Button" parent="PanelBackground/MainLayout/RowExtraButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "📊  Estadísticas"
+
+[node name="BtnResetProgress" type="Button" parent="PanelBackground/MainLayout/RowExtraButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "🔄  Reiniciar Progreso"

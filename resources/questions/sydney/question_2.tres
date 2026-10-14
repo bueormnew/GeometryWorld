@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "Un boomerang tiene dos brazos que forman un ángulo de 110°. ¿Cuántos grados faltarían para llegar a un ángulo llano de 180°?"
+options = Array[String](["60°", "70°", "80°", "90°"])
+correct_indices = Array[int]([1])
+question_type = 0
+time_limit = 20.0
+image = null
+feedback_correct = "¡Correcto! 180° - 110° = 70°."
+feedback_incorrect = "Incorrecto. Un ángulo llano mide 180°. Faltarían 180° - 110° = 70°."
+geometry_topic = "ángulos"
+difficulty = 2

@@ -1,0 +1,14 @@
+{
+    "dirs": [
+        "res://tests/unit/",
+        "res://tests/property/"
+    ],
+    "prefix": "test_",
+    "include_subdirs": true,
+    "log_level": 1,
+    "double_strategy": "partial",
+    "should_maximize": false,
+    "compact_mode": false,
+    "opacity": 100,
+    "font_size": 16
+}

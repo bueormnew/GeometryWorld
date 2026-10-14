@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "¿Es verdadero o falso? Un cuadrado tiene todos sus lados iguales."
+options = Array[String](["Verdadero", "Falso"])
+correct_indices = Array[int]([0])
+question_type = 1
+time_limit = 15.0
+image = null
+feedback_correct = "¡Muy bien! Un cuadrado tiene sus 4 lados de igual longitud."
+feedback_incorrect = "Incorrecto. Un cuadrado sí tiene todos sus lados iguales por definición."
+geometry_topic = "propiedades de cuadrados"
+difficulty = 1

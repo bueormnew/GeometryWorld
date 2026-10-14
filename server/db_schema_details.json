@@ -1,0 +1,490 @@
+{
+  "schema": {
+    "_test_permissions": [
+      {
+        "name": "id",
+        "type": "int",
+        "key": "PRI",
+        "null": "NO"
+      },
+      {
+        "name": "name",
+        "type": "varchar(50)",
+        "key": "",
+        "null": "YES"
+      }
+    ],
+    "estudiante_resultado": [
+      {
+        "name": "resultado_id",
+        "type": "int unsigned",
+        "key": "PRI",
+        "null": "NO"
+      },
+      {
+        "name": "sala_id",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "estudiante_nombre",
+        "type": "varchar(100)",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "local_id",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "preguntas_acertadas",
+        "type": "int unsigned",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "total_preguntas",
+        "type": "int unsigned",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "estrellas",
+        "type": "tinyint unsigned",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "puntaje",
+        "type": "int",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "completado",
+        "type": "tinyint unsigned",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "fecha_registro",
+        "type": "datetime",
+        "key": "",
+        "null": "NO"
+      }
+    ],
+    "localizacion": [
+      {
+        "name": "local_id",
+        "type": "int unsigned",
+        "key": "PRI",
+        "null": "NO"
+      },
+      {
+        "name": "local_nombre",
+        "type": "varchar(50)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "local_descripcion",
+        "type": "varchar(300)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "local_backg",
+        "type": "varchar(100)",
+        "key": "",
+        "null": "YES"
+      },
+      {
+        "name": "local_thumb",
+        "type": "varchar(100)",
+        "key": "",
+        "null": "YES"
+      },
+      {
+        "name": "local_npca",
+        "type": "varchar(100)",
+        "key": "",
+        "null": "YES"
+      },
+      {
+        "name": "local_npch",
+        "type": "varchar(100)",
+        "key": "",
+        "null": "YES"
+      },
+      {
+        "name": "local_usuario",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      }
+    ],
+    "permiso": [
+      {
+        "name": "perm_codi",
+        "type": "int",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "perm_desc",
+        "type": "int",
+        "key": "",
+        "null": "NO"
+      }
+    ],
+    "pregunta": [
+      {
+        "name": "pregunta_id",
+        "type": "int unsigned",
+        "key": "PRI",
+        "null": "NO"
+      },
+      {
+        "name": "pregunta_descripcion",
+        "type": "varchar(200)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "pregunta_activo",
+        "type": "tinyint unsigned",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "pregunta_guia",
+        "type": "varchar(500)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "pregunta_usuario",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "pregunta_local",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      }
+    ],
+    "respuesta": [
+      {
+        "name": "respuesta_id",
+        "type": "int unsigned",
+        "key": "PRI",
+        "null": "NO"
+      },
+      {
+        "name": "respuesta_descripcion",
+        "type": "varchar(200)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "respuesta_correcta",
+        "type": "tinyint unsigned",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "respuesta_pregunta",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "respuesta_feedback",
+        "type": "varchar(500)",
+        "key": "",
+        "null": "NO"
+      }
+    ],
+    "rol": [
+      {
+        "name": "rol_id",
+        "type": "int unsigned",
+        "key": "PRI",
+        "null": "NO"
+      },
+      {
+        "name": "rol_nombre",
+        "type": "varchar(45)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "rol_descripcion",
+        "type": "varchar(300)",
+        "key": "",
+        "null": "NO"
+      }
+    ],
+    "sala": [
+      {
+        "name": "sala_id",
+        "type": "int unsigned",
+        "key": "PRI",
+        "null": "NO"
+      },
+      {
+        "name": "sala_codigo",
+        "type": "varchar(10)",
+        "key": "UNI",
+        "null": "NO"
+      },
+      {
+        "name": "sala_nombre",
+        "type": "varchar(100)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "sala_descripcion",
+        "type": "text",
+        "key": "",
+        "null": "YES"
+      },
+      {
+        "name": "sala_usuario",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "sala_activa",
+        "type": "tinyint unsigned",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "fecha_creacion",
+        "type": "datetime",
+        "key": "",
+        "null": "NO"
+      }
+    ],
+    "sala_localizacion": [
+      {
+        "name": "id",
+        "type": "int unsigned",
+        "key": "PRI",
+        "null": "NO"
+      },
+      {
+        "name": "sala_id",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "local_id",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "custom_titulo",
+        "type": "varchar(100)",
+        "key": "",
+        "null": "YES"
+      },
+      {
+        "name": "custom_descripcion",
+        "type": "text",
+        "key": "",
+        "null": "YES"
+      },
+      {
+        "name": "custom_thumb_url",
+        "type": "varchar(255)",
+        "key": "",
+        "null": "YES"
+      },
+      {
+        "name": "custom_bg_url",
+        "type": "varchar(255)",
+        "key": "",
+        "null": "YES"
+      },
+      {
+        "name": "custom_enemigo",
+        "type": "varchar(100)",
+        "key": "",
+        "null": "YES"
+      }
+    ],
+    "sala_pregunta": [
+      {
+        "name": "id",
+        "type": "int unsigned",
+        "key": "PRI",
+        "null": "NO"
+      },
+      {
+        "name": "sala_id",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "pregunta_id",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "orden",
+        "type": "int unsigned",
+        "key": "",
+        "null": "YES"
+      }
+    ],
+    "usuario": [
+      {
+        "name": "usuario_id",
+        "type": "int unsigned",
+        "key": "PRI",
+        "null": "NO"
+      },
+      {
+        "name": "usuario_nombre",
+        "type": "varchar(50)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "usuario_apellido",
+        "type": "varchar(50)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "usuario_email",
+        "type": "varchar(255)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "usuario_login",
+        "type": "varchar(45)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "usuario_clave",
+        "type": "varchar(255)",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "usuario_activo",
+        "type": "tinyint unsigned",
+        "key": "",
+        "null": "NO"
+      },
+      {
+        "name": "usuario_rol",
+        "type": "int unsigned",
+        "key": "MUL",
+        "null": "NO"
+      },
+      {
+        "name": "usuario_token",
+        "type": "varchar(256)",
+        "key": "",
+        "null": "YES"
+      },
+      {
+        "name": "usuario_fecha_token",
+        "type": "datetime",
+        "key": "",
+        "null": "YES"
+      }
+    ]
+  },
+  "fks": [
+    {
+      "table": "estudiante_resultado",
+      "col": "local_id",
+      "ref_table": "localizacion",
+      "ref_col": "local_id"
+    },
+    {
+      "table": "estudiante_resultado",
+      "col": "sala_id",
+      "ref_table": "sala",
+      "ref_col": "sala_id"
+    },
+    {
+      "table": "localizacion",
+      "col": "local_usuario",
+      "ref_table": "usuario",
+      "ref_col": "usuario_id"
+    },
+    {
+      "table": "pregunta",
+      "col": "pregunta_local",
+      "ref_table": "localizacion",
+      "ref_col": "local_id"
+    },
+    {
+      "table": "pregunta",
+      "col": "pregunta_usuario",
+      "ref_table": "usuario",
+      "ref_col": "usuario_id"
+    },
+    {
+      "table": "respuesta",
+      "col": "respuesta_pregunta",
+      "ref_table": "pregunta",
+      "ref_col": "pregunta_id"
+    },
+    {
+      "table": "sala",
+      "col": "sala_usuario",
+      "ref_table": "usuario",
+      "ref_col": "usuario_id"
+    },
+    {
+      "table": "sala_localizacion",
+      "col": "local_id",
+      "ref_table": "localizacion",
+      "ref_col": "local_id"
+    },
+    {
+      "table": "sala_localizacion",
+      "col": "sala_id",
+      "ref_table": "sala",
+      "ref_col": "sala_id"
+    },
+    {
+      "table": "sala_pregunta",
+      "col": "pregunta_id",
+      "ref_table": "pregunta",
+      "ref_col": "pregunta_id"
+    },
+    {
+      "table": "sala_pregunta",
+      "col": "sala_id",
+      "ref_table": "sala",
+      "ref_col": "sala_id"
+    },
+    {
+      "table": "usuario",
+      "col": "usuario_rol",
+      "ref_table": "rol",
+      "ref_col": "rol_id"
+    }
+  ]
+}

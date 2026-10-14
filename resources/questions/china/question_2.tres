@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "¿Cuál es el perímetro de un rectángulo de 7 cm por 4 cm?"
+options = Array[String](["11 cm", "22 cm", "28 cm", "44 cm"])
+correct_indices = Array[int]([1])
+question_type = 0
+time_limit = 25.0
+feedback_correct = "¡Muy bien! El perímetro es 2 × (7 + 4) = 22 cm."
+feedback_incorrect = "Recuerda: perímetro = 2 × (largo + ancho) = 22 cm."
+geometry_topic = "perímetros"
+difficulty = 2

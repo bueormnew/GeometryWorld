@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "Una columna romana es un cilindro de radio 0.5 m y altura 8 m. ¿Cuánto vale su volumen? (Usa π ≈ 3)"
+options = Array[String](["6 m³", "12 m³", "24 m³", "3 m³"])
+correct_indices = Array[int]([0])
+question_type = 0
+time_limit = 30.0
+image = null
+feedback_correct = "¡Muy bien! Volumen = π·r²·h ≈ 3 × 0.25 × 8 = 6 m³."
+feedback_incorrect = "Incorrecto. El volumen del cilindro es π·r²·h ≈ 3 × 0.5² × 8 = 3 × 0.25 × 8 = 6 m³."
+geometry_topic = "volumen de cilindros"
+difficulty = 2

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "¿Cuál de las siguientes figuras tiene exactamente 3 lados?"
+options = Array[String](["Cuadrado", "Triángulo", "Círculo", "Rectángulo"])
+correct_indices = Array[int]([1])
+question_type = 0
+time_limit = 0.0
+image = null
+feedback_correct = "¡Correcto! El triángulo es la única figura con exactamente 3 lados."
+feedback_incorrect = "Incorrecto. La respuesta correcta es el Triángulo, que tiene exactamente 3 lados."
+geometry_topic = "identificación de figuras geométricas"
+difficulty = 1

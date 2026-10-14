@@ -1,0 +1,349 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/egypt.tscn" id="1_template"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/levels/bg_mexico_real.jpg" id="2_background"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mexico_jumper_enemy.tscn" id="3_jumper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/mexico_humanoid_enemy.tscn" id="4_humanoid"]
+[ext_resource type="PackedScene" path="res://scenes/collectibles/coin.tscn" id="5_coin"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/sand_tile_40.png" id="6_tile"]
+[ext_resource type="Script" path="res://scripts/levels/kill_zone.gd" id="7_kill"]
+
+[sub_resource type="RectangleShape2D" id="GroundExtension"]
+size = Vector2(1200, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformWide"]
+size = Vector2(300, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformSmall"]
+size = Vector2(180, 40)
+
+[sub_resource type="RectangleShape2D" id="KillExtension"]
+size = Vector2(1400, 80)
+
+; ============================================================
+; MEXICO — Nivel 3
+; Suelo: Y=600 centro → superficie Y=580 → monedas en Y=540
+; Plat Y=440 → superficie Y=420 → monedas en Y=390
+; Plat Y=300 → superficie Y=280 → monedas en Y=250
+; Plat Y=160 → superficie Y=140 → monedas en Y=110
+; ============================================================
+[node name="Mexico" instance=ExtResource("1_template")]
+par_time = 180.0
+level_id = "mexico"
+level_name = "Nivel 3"
+country_name = "México"
+total_coins = 30
+total_keys = 2
+total_enemies = 8
+total_questions = 2
+music_track_path = "res://assets/audio/music/mexico.wav"
+
+[node name="BackgroundTexture" parent="BackgroundCanvas" index="0"]
+texture = ExtResource("2_background")
+
+[node name="Player" parent="." index="15"]
+position = Vector2(380, 580)
+max_world_x = 8050.0
+
+; === Plataformas heredadas reposicionadas ===
+[node name="Plat_2A" parent="." index="3"]
+position = Vector2(680, 440)
+
+[node name="Plat_2B" parent="." index="4"]
+position = Vector2(1050, 440)
+
+[node name="Plat_2C" parent="." index="5"]
+position = Vector2(1420, 300)
+
+[node name="Plat_PyramidBase" parent="." index="6"]
+position = Vector2(2050, 440)
+
+[node name="Plat_PyramidMid" parent="." index="7"]
+position = Vector2(2050, 300)
+
+[node name="Plat_PyramidTop" parent="." index="8"]
+position = Vector2(2450, 440)
+
+[node name="Plat_4A" parent="." index="9"]
+position = Vector2(3100, 300)
+
+[node name="Plat_5A" parent="." index="10"]
+position = Vector2(3700, 440)
+
+[node name="Plat_5B" parent="." index="11"]
+position = Vector2(4150, 300)
+
+[node name="Plat_5C" parent="." index="12"]
+position = Vector2(4650, 160)
+
+[node name="Plat_6A" parent="." index="13"]
+position = Vector2(5350, 440)
+
+; === Checkpoints ===
+[node name="Checkpoint1" parent="Checkpoints" index="0"]
+position = Vector2(3000, 580)
+
+[node name="Checkpoint2" parent="Checkpoints" index="1"]
+position = Vector2(5650, 580)
+
+; === Activadores de preguntas ===
+[node name="QuestionActivator1" parent="QuestionActivators" index="0"]
+position = Vector2(1700, 580)
+
+[node name="QuestionActivator2" parent="QuestionActivators" index="1"]
+position = Vector2(4400, 580)
+
+; === Enemigos heredados → ocultos fuera de pantalla ===
+[node name="Snake1" parent="Enemies" index="0"]
+position = Vector2(-9999, -9999)
+
+[node name="Mummy1" parent="Enemies" index="1"]
+position = Vector2(-9999, -9999)
+
+[node name="Snake2" parent="Enemies" index="2"]
+position = Vector2(-9999, -9999)
+
+[node name="Mummy2" parent="Enemies" index="3"]
+position = Vector2(-9999, -9999)
+
+; === Enemigos propios de México (saltadores y humanoides) ===
+[node name="MexJumper1" parent="Enemies" index="4" instance=ExtResource("3_jumper")]
+position = Vector2(900, 580)
+
+[node name="MexHumanoid1" parent="Enemies" index="5" instance=ExtResource("4_humanoid")]
+position = Vector2(2050, 420)
+patrol_point_a = Vector2(1850, 420)
+patrol_point_b = Vector2(2250, 420)
+
+[node name="MexJumper2" parent="Enemies" index="6" instance=ExtResource("3_jumper")]
+position = Vector2(3550, 580)
+
+[node name="MexHumanoid2" parent="Enemies" index="7" instance=ExtResource("4_humanoid")]
+position = Vector2(4650, 120)
+patrol_point_a = Vector2(4500, 120)
+patrol_point_b = Vector2(4800, 120)
+
+[node name="MexJumper3" parent="Enemies" index="8" instance=ExtResource("3_jumper")]
+position = Vector2(5200, 580)
+
+[node name="MexJumper4" parent="Enemies" index="9" instance=ExtResource("3_jumper")]
+position = Vector2(5600, 580)
+
+[node name="MexHumanoid3" parent="Enemies" index="10" instance=ExtResource("4_humanoid")]
+position = Vector2(6550, 580)
+
+[node name="MexJumper5" parent="Enemies" index="11" instance=ExtResource("3_jumper")]
+position = Vector2(7200, 580)
+
+; === Coin1–Coin8: sobre plataformas de México ===
+; Plat_2A (680,440): monedas Y=390
+[node name="Coin1" parent="Collectibles" index="0"]
+position = Vector2(480, 540)
+
+[node name="Coin2" parent="Collectibles" index="1"]
+position = Vector2(680, 390)
+
+; Plat_2B (1050,440): Y=390
+[node name="Coin3" parent="Collectibles" index="2"]
+position = Vector2(1050, 390)
+
+; Plat_2C (1420,300): Key1 está en 1420,250 → moneda desplazada
+[node name="Coin4" parent="Collectibles" index="3"]
+position = Vector2(1320, 250)
+
+; Plat_PyramidBase (2050,440) y Plat_PyramidMid (2050,300)
+[node name="Coin5" parent="Collectibles" index="4"]
+position = Vector2(1950, 390)
+
+[node name="Coin6" parent="Collectibles" index="5"]
+position = Vector2(2050, 250)
+
+; Plat_PyramidTop (2450,440): Y=390
+[node name="Coin7" parent="Collectibles" index="6"]
+position = Vector2(2450, 390)
+
+; Plat_4A (3100,300): Y=250
+[node name="Coin8" parent="Collectibles" index="7"]
+position = Vector2(3100, 250)
+
+; === Coin9–Coin20: heredadas de Egypt → override para México ===
+; Plat_5A (3700,440) y alrededores
+[node name="Coin9" parent="Collectibles" index="8"]
+position = Vector2(3500, 540)
+
+[node name="Coin10" parent="Collectibles" index="9"]
+position = Vector2(3700, 390)
+
+; Plat_5B (4150,300): Y=250
+[node name="Coin11" parent="Collectibles" index="10"]
+position = Vector2(3950, 540)
+
+[node name="Coin12" parent="Collectibles" index="11"]
+position = Vector2(4150, 250)
+
+; Plat_5C (4650,160): Y=110
+[node name="Coin13" parent="Collectibles" index="12"]
+position = Vector2(4400, 540)
+
+[node name="Coin14" parent="Collectibles" index="13"]
+position = Vector2(4550, 110)
+
+; Plat_6A (5350,440): Y=390
+[node name="Coin15" parent="Collectibles" index="14"]
+position = Vector2(4900, 540)
+
+[node name="Coin16" parent="Collectibles" index="15"]
+position = Vector2(5350, 390)
+
+[node name="Coin17" parent="Collectibles" index="16"]
+position = Vector2(5600, 540)
+
+[node name="Coin18" parent="Collectibles" index="17"]
+position = Vector2(5800, 540)
+
+[node name="Coin19" parent="Collectibles" index="18"]
+position = Vector2(6050, 540)
+
+[node name="Coin20" parent="Collectibles" index="19"]
+position = Vector2(6200, 540)
+
+; === Llaves: override posiciones heredadas de Egypt ===
+; Key1 sobre Plat_2C México (1420,300) → Y=250
+[node name="Key1" parent="Collectibles" index="20"]
+position = Vector2(1420, 250)
+
+; Key2 sobre Plat_5C México (4650,160) → Y=110
+[node name="Key2" parent="Collectibles" index="21"]
+position = Vector2(4650, 110)
+
+; === Objeto especial → cima más alta: Plat_5C (4650,160) ===
+[node name="SpecialObject1" parent="Collectibles" index="22"]
+position = Vector2(4750, 110)
+
+; === Carteles educativos ===
+[node name="Sign1" parent="EducationalSigns" index="0"]
+position = Vector2(520, 580)
+sign_title = "México y las pirámides"
+sign_content = "Las pirámides mesoamericanas combinan una base cuadrada con caras triangulares. Las formas planas crean edificios tridimensionales."
+
+[node name="Sign2" parent="EducationalSigns" index="1"]
+position = Vector2(3300, 580)
+sign_title = "Perímetro de un cuadrado"
+sign_content = "Para recorrer el borde de una plaza cuadrada se suman sus cuatro lados. Perímetro igual a cuatro por lado."
+
+[node name="Sign3" parent="EducationalSigns" index="2"]
+position = Vector2(6000, 580)
+sign_title = "Escaleras y prismas"
+sign_content = "Las escalinatas se forman con prismas rectangulares. Su volumen se calcula multiplicando largo, ancho y altura."
+
+; === Extensión de suelo ===
+[node name="MexicoGroundExtension" type="StaticBody2D" parent="."]
+position = Vector2(7500, 600)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MexicoGroundExtension"]
+shape = SubResource("GroundExtension")
+
+[node name="TileVisual" type="TextureRect" parent="MexicoGroundExtension"]
+offset_left = -600.0
+offset_top = -20.0
+offset_right = 600.0
+offset_bottom = 20.0
+texture = ExtResource("6_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; === Plataformas sección extendida ===
+; MexicoPlatform1: (6250,440) ancho 300 → X 6100–6400, monedas Y=390
+[node name="MexicoPlatform1" type="StaticBody2D" parent="."]
+position = Vector2(6250, 440)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MexicoPlatform1"]
+shape = SubResource("PlatformWide")
+
+[node name="TileVisual" type="TextureRect" parent="MexicoPlatform1"]
+offset_left = -150.0
+offset_top = -20.0
+offset_right = 150.0
+offset_bottom = 20.0
+texture = ExtResource("6_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; MexicoPlatform2: (6700,300) ancho 180 → X 6610–6790, monedas Y=250
+[node name="MexicoPlatform2" type="StaticBody2D" parent="."]
+position = Vector2(6700, 300)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MexicoPlatform2"]
+shape = SubResource("PlatformSmall")
+
+[node name="TileVisual" type="TextureRect" parent="MexicoPlatform2"]
+offset_left = -90.0
+offset_top = -20.0
+offset_right = 90.0
+offset_bottom = 20.0
+texture = ExtResource("6_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; MexicoPlatform3: (7150,440) ancho 300 → X 7000–7300, monedas Y=390
+[node name="MexicoPlatform3" type="StaticBody2D" parent="."]
+position = Vector2(7150, 440)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MexicoPlatform3"]
+shape = SubResource("PlatformWide")
+
+[node name="TileVisual" type="TextureRect" parent="MexicoPlatform3"]
+offset_left = -150.0
+offset_top = -20.0
+offset_right = 150.0
+offset_bottom = 20.0
+texture = ExtResource("6_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; === KillZone extendida ===
+[node name="MexicoKillExtension" type="Area2D" parent="."]
+position = Vector2(7500, 900)
+script = ExtResource("7_kill")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MexicoKillExtension"]
+shape = SubResource("KillExtension")
+
+; === Monedas sección extendida (CoinMexico21–30) ===
+[node name="CoinMexico21" parent="Collectibles" index="23" instance=ExtResource("5_coin")]
+position = Vector2(6100, 540)
+
+[node name="CoinMexico22" parent="Collectibles" index="24" instance=ExtResource("5_coin")]
+position = Vector2(6250, 390)
+
+[node name="CoinMexico23" parent="Collectibles" index="25" instance=ExtResource("5_coin")]
+position = Vector2(6400, 390)
+
+[node name="CoinMexico24" parent="Collectibles" index="26" instance=ExtResource("5_coin")]
+position = Vector2(6700, 250)
+
+[node name="CoinMexico25" parent="Collectibles" index="27" instance=ExtResource("5_coin")]
+position = Vector2(6900, 540)
+
+[node name="CoinMexico26" parent="Collectibles" index="28" instance=ExtResource("5_coin")]
+position = Vector2(7050, 390)
+
+[node name="CoinMexico27" parent="Collectibles" index="29" instance=ExtResource("5_coin")]
+position = Vector2(7150, 390)
+
+[node name="CoinMexico28" parent="Collectibles" index="30" instance=ExtResource("5_coin")]
+position = Vector2(7300, 390)
+
+[node name="CoinMexico29" parent="Collectibles" index="31" instance=ExtResource("5_coin")]
+position = Vector2(7450, 540)
+
+[node name="CoinMexico30" parent="Collectibles" index="32" instance=ExtResource("5_coin")]
+position = Vector2(7650, 540)
+
+; === Avión de escape ===
+[node name="EscapeAirplane" parent="." index="37"]
+position = Vector2(7700, 580)

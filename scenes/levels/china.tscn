@@ -1,0 +1,460 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/egypt.tscn" id="1_template"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/levels/bg_china_real.jpg" id="2_background"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/china_humanoid_enemy.tscn" id="3_humanoid"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/china_jumper_enemy.tscn" id="4_jumper"]
+[ext_resource type="PackedScene" path="res://scenes/collectibles/coin.tscn" id="5_coin"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/sand_tile_40.png" id="6_tile"]
+[ext_resource type="Script" path="res://scripts/levels/kill_zone.gd" id="7_kill"]
+
+[sub_resource type="RectangleShape2D" id="GroundExtension"]
+size = Vector2(2200, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformWide"]
+size = Vector2(300, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformSmall"]
+size = Vector2(180, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformLong"]
+size = Vector2(420, 40)
+
+[sub_resource type="RectangleShape2D" id="KillExtension"]
+size = Vector2(2400, 80)
+
+; ============================================================
+; CHINA — Nivel 4
+; Suelo: superficie Y=580 → monedas Y=540
+; Plat Y=440 → superficie Y=420 → monedas Y=390
+; Plat Y=300 → superficie Y=280 → monedas Y=250
+; Plat Y=160 → superficie Y=140 → monedas Y=110
+; ============================================================
+[node name="China" instance=ExtResource("1_template")]
+par_time = 200.0
+level_id = "china"
+level_name = "Nivel 4"
+country_name = "China"
+total_coins = 36
+total_keys = 2
+total_enemies = 10
+total_questions = 2
+music_track_path = "res://assets/audio/music/china.wav"
+
+[node name="BackgroundTexture" parent="BackgroundCanvas" index="0"]
+texture = ExtResource("2_background")
+
+[node name="SolidFloor" parent="." index="0"]
+
+[node name="TileVisual" parent="SolidFloor" index="1"]
+texture = ExtResource("6_tile")
+
+[node name="Player" parent="." index="15"]
+position = Vector2(520, 580)
+max_world_x = 8950.0
+
+; === Plataformas heredadas reposicionadas ===
+; Plat_2A (760,440): X 610–910
+[node name="Plat_2A" parent="." index="3"]
+position = Vector2(760, 440)
+
+[node name="TileVisual" parent="Plat_2A" index="1"]
+texture = ExtResource("6_tile")
+
+; Plat_2B (1120,300): X 920–1320
+[node name="Plat_2B" parent="." index="4"]
+position = Vector2(1120, 300)
+
+[node name="TileVisual" parent="Plat_2B" index="1"]
+texture = ExtResource("6_tile")
+
+; Plat_2C (1480,160): X 1330–1630  ← cima más alta del primer tramo
+[node name="Plat_2C" parent="." index="5"]
+position = Vector2(1480, 160)
+
+[node name="TileVisual" parent="Plat_2C" index="1"]
+texture = ExtResource("6_tile")
+
+; Plat_PyramidBase (2050,440): X 1650–2450
+[node name="Plat_PyramidBase" parent="." index="6"]
+position = Vector2(2050, 440)
+
+[node name="TileVisual" parent="Plat_PyramidBase" index="1"]
+texture = ExtResource("6_tile")
+
+; Plat_PyramidMid (2550,440): X 2300–2800
+[node name="Plat_PyramidMid" parent="." index="7"]
+position = Vector2(2550, 440)
+
+[node name="TileVisual" parent="Plat_PyramidMid" index="1"]
+texture = ExtResource("6_tile")
+
+; Plat_PyramidTop (3000,300): X 2850–3150
+[node name="Plat_PyramidTop" parent="." index="8"]
+position = Vector2(3000, 300)
+
+[node name="TileVisual" parent="Plat_PyramidTop" index="1"]
+texture = ExtResource("6_tile")
+
+; Plat_4A (3600,160): X 3400–3800  ← cima alta central
+[node name="Plat_4A" parent="." index="9"]
+position = Vector2(3600, 160)
+
+[node name="TileVisual" parent="Plat_4A" index="1"]
+texture = ExtResource("6_tile")
+
+[node name="Plat_5A" parent="." index="10"]
+position = Vector2(4100, 440)
+
+[node name="TileVisual" parent="Plat_5A" index="1"]
+texture = ExtResource("6_tile")
+
+[node name="Plat_5B" parent="." index="11"]
+position = Vector2(4550, 300)
+
+[node name="TileVisual" parent="Plat_5B" index="1"]
+texture = ExtResource("6_tile")
+
+; Plat_5C (5050,160): X 4930–5170  ← cima alta final
+[node name="Plat_5C" parent="." index="12"]
+position = Vector2(5050, 160)
+
+[node name="TileVisual" parent="Plat_5C" index="1"]
+texture = ExtResource("6_tile")
+
+; Plat_6A (5600,300): X 5480–5720
+[node name="Plat_6A" parent="." index="13"]
+position = Vector2(5600, 300)
+
+[node name="TileVisual" parent="Plat_6A" index="1"]
+texture = ExtResource("6_tile")
+
+; === Checkpoints ===
+[node name="Checkpoint1" parent="Checkpoints" index="0"]
+position = Vector2(3500, 580)
+
+[node name="Checkpoint2" parent="Checkpoints" index="1"]
+position = Vector2(6100, 580)
+
+; === Activadores de preguntas ===
+[node name="QuestionActivator1" parent="QuestionActivators" index="0"]
+position = Vector2(2200, 580)
+
+[node name="QuestionActivator2" parent="QuestionActivators" index="1"]
+position = Vector2(4950, 580)
+
+; === Enemigos heredados → ocultos fuera de pantalla ===
+[node name="Snake1" parent="Enemies" index="0"]
+position = Vector2(-9999, -9999)
+
+[node name="Mummy1" parent="Enemies" index="1"]
+position = Vector2(-9999, -9999)
+
+[node name="Snake2" parent="Enemies" index="2"]
+position = Vector2(-9999, -9999)
+
+[node name="Mummy2" parent="Enemies" index="3"]
+position = Vector2(-9999, -9999)
+
+; === Enemigos propios de China (humanoides y saltadores) ===
+[node name="ChinaJumper1" parent="Enemies" index="4" instance=ExtResource("4_jumper")]
+position = Vector2(980, 580)
+
+[node name="ChinaHumanoid1" parent="Enemies" index="5" instance=ExtResource("3_humanoid")]
+position = Vector2(2050, 420)
+patrol_point_a = Vector2(1850, 420)
+patrol_point_b = Vector2(2250, 420)
+
+[node name="ChinaJumper2" parent="Enemies" index="6" instance=ExtResource("4_jumper")]
+position = Vector2(3900, 580)
+
+[node name="ChinaHumanoid2" parent="Enemies" index="7" instance=ExtResource("3_humanoid")]
+position = Vector2(5050, 120)
+patrol_point_a = Vector2(4900, 120)
+patrol_point_b = Vector2(5200, 120)
+
+[node name="ChinaHumanoid3" parent="Enemies" index="8" instance=ExtResource("3_humanoid")]
+position = Vector2(4200, 580)
+
+[node name="ChinaHumanoid4" parent="Enemies" index="9" instance=ExtResource("3_humanoid")]
+position = Vector2(5200, 580)
+
+[node name="ChinaHumanoid5" parent="Enemies" index="10" instance=ExtResource("3_humanoid")]
+position = Vector2(5550, 580)
+
+[node name="ChinaJumper3" parent="Enemies" index="11" instance=ExtResource("4_jumper")]
+position = Vector2(6350, 580)
+
+[node name="ChinaHumanoid6" parent="Enemies" index="12" instance=ExtResource("3_humanoid")]
+position = Vector2(7200, 580)
+
+[node name="ChinaJumper4" parent="Enemies" index="13" instance=ExtResource("4_jumper")]
+position = Vector2(7900, 580)
+
+; === Coin1–Coin8 alineadas con plataformas de China ===
+; Suelo (Y=540), Plat_2A Y=390, Plat_2B Y=250, Plat_2C Y=110
+[node name="Coin1" parent="Collectibles" index="0"]
+position = Vector2(620, 540)
+
+[node name="Coin2" parent="Collectibles" index="1"]
+position = Vector2(760, 390)
+
+[node name="Coin3" parent="Collectibles" index="2"]
+position = Vector2(1120, 250)
+
+[node name="Coin4" parent="Collectibles" index="3"]
+position = Vector2(1380, 110)
+
+; Plat_PyramidBase Y=390, Plat_PyramidMid Y=390
+[node name="Coin5" parent="Collectibles" index="4"]
+position = Vector2(1900, 390)
+
+[node name="Coin6" parent="Collectibles" index="5"]
+position = Vector2(2200, 390)
+
+[node name="Coin7" parent="Collectibles" index="6"]
+position = Vector2(2700, 390)
+
+; Plat_PyramidTop Y=250
+[node name="Coin8" parent="Collectibles" index="7"]
+position = Vector2(3000, 250)
+
+; === Coin9–Coin20: heredadas de Egypt → override para China ===
+; Plat_4A (3600,160) Y=110
+[node name="Coin9" parent="Collectibles" index="8"]
+position = Vector2(3400, 540)
+
+[node name="Coin10" parent="Collectibles" index="9"]
+position = Vector2(3600, 110)
+
+[node name="Coin11" parent="Collectibles" index="10"]
+position = Vector2(3800, 540)
+
+; Plat_5A (4100,440) Y=390
+[node name="Coin12" parent="Collectibles" index="11"]
+position = Vector2(4100, 390)
+
+[node name="Coin13" parent="Collectibles" index="12"]
+position = Vector2(4300, 540)
+
+; Plat_5B (4550,300) Y=250
+[node name="Coin14" parent="Collectibles" index="13"]
+position = Vector2(4550, 250)
+
+[node name="Coin15" parent="Collectibles" index="14"]
+position = Vector2(4750, 540)
+
+; Plat_5C (5050,160): Key2 en 5050,110 → moneda desplazada
+[node name="Coin16" parent="Collectibles" index="15"]
+position = Vector2(4950, 110)
+
+[node name="Coin17" parent="Collectibles" index="16"]
+position = Vector2(5300, 540)
+
+; Plat_6A (5600,300) Y=250
+[node name="Coin18" parent="Collectibles" index="17"]
+position = Vector2(5600, 250)
+
+[node name="Coin19" parent="Collectibles" index="18"]
+position = Vector2(5800, 540)
+
+[node name="Coin20" parent="Collectibles" index="19"]
+position = Vector2(6000, 540)
+
+; === Llaves: override posiciones Egypt ===
+; Key1 → Plat_2C China (1480,160): Y=110
+[node name="Key1" parent="Collectibles" index="20"]
+position = Vector2(1480, 110)
+
+; Key2 → Plat_5C China (5050,160): Y=110
+[node name="Key2" parent="Collectibles" index="21"]
+position = Vector2(5050, 110)
+
+; === Objeto especial → Plat_4A China (3600,160): cima Y=110 ===
+[node name="SpecialObject1" parent="Collectibles" index="22"]
+position = Vector2(3600, 90)
+
+; === Carteles educativos ===
+[node name="Sign1" parent="EducationalSigns" index="0"]
+position = Vector2(650, 580)
+sign_title = "La Gran Muralla"
+sign_content = "La Muralla está formada por tramos rectos. Un polígono es una figura cerrada hecha con segmentos y vértices."
+
+[node name="Sign2" parent="EducationalSigns" index="1"]
+position = Vector2(3750, 580)
+sign_title = "Polígonos regulares"
+sign_content = "En un polígono regular todos los lados y ángulos son iguales. Un pentágono tiene cinco lados y un hexágono tiene seis."
+
+[node name="Sign3" parent="EducationalSigns" index="2"]
+position = Vector2(6300, 580)
+sign_title = "Reto final de perímetro"
+sign_content = "El perímetro de un rectángulo es dos por la suma de largo y ancho. Calcula cada tramo antes de seguir al avión."
+
+; === Extensión de suelo ===
+[node name="ChinaGroundExtension" type="StaticBody2D" parent="."]
+position = Vector2(7900, 600)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChinaGroundExtension"]
+shape = SubResource("GroundExtension")
+
+[node name="TileVisual" type="TextureRect" parent="ChinaGroundExtension"]
+offset_left = -1100.0
+offset_top = -20.0
+offset_right = 1100.0
+offset_bottom = 20.0
+texture = ExtResource("6_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; === Plataformas sección extendida ===
+; ChinaPlatform1: (6200,440) ancho 300 → X 6050–6350, Y=390
+[node name="ChinaPlatform1" type="StaticBody2D" parent="."]
+position = Vector2(6200, 440)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChinaPlatform1"]
+shape = SubResource("PlatformWide")
+
+[node name="TileVisual" type="TextureRect" parent="ChinaPlatform1"]
+offset_left = -150.0
+offset_top = -20.0
+offset_right = 150.0
+offset_bottom = 20.0
+texture = ExtResource("6_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; ChinaPlatform2: (6600,300) ancho 180 → X 6510–6690, Y=250
+[node name="ChinaPlatform2" type="StaticBody2D" parent="."]
+position = Vector2(6600, 300)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChinaPlatform2"]
+shape = SubResource("PlatformSmall")
+
+[node name="TileVisual" type="TextureRect" parent="ChinaPlatform2"]
+offset_left = -90.0
+offset_top = -20.0
+offset_right = 90.0
+offset_bottom = 20.0
+texture = ExtResource("6_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; ChinaPlatform3: (7100,440) ancho 420 → X 6890–7310, Y=390
+[node name="ChinaPlatform3" type="StaticBody2D" parent="."]
+position = Vector2(7100, 440)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChinaPlatform3"]
+shape = SubResource("PlatformLong")
+
+[node name="TileVisual" type="TextureRect" parent="ChinaPlatform3"]
+offset_left = -210.0
+offset_top = -20.0
+offset_right = 210.0
+offset_bottom = 20.0
+texture = ExtResource("6_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; ChinaPlatform4: (7700,300) ancho 180 → X 7610–7790, Y=250
+[node name="ChinaPlatform4" type="StaticBody2D" parent="."]
+position = Vector2(7700, 300)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChinaPlatform4"]
+shape = SubResource("PlatformSmall")
+
+[node name="TileVisual" type="TextureRect" parent="ChinaPlatform4"]
+offset_left = -90.0
+offset_top = -20.0
+offset_right = 90.0
+offset_bottom = 20.0
+texture = ExtResource("6_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; ChinaPlatform5: (8200,440) ancho 300 → X 8050–8350, Y=390
+[node name="ChinaPlatform5" type="StaticBody2D" parent="."]
+position = Vector2(8200, 440)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChinaPlatform5"]
+shape = SubResource("PlatformWide")
+
+[node name="TileVisual" type="TextureRect" parent="ChinaPlatform5"]
+offset_left = -150.0
+offset_top = -20.0
+offset_right = 150.0
+offset_bottom = 20.0
+texture = ExtResource("6_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; === KillZone extendida ===
+[node name="ChinaKillExtension" type="Area2D" parent="."]
+position = Vector2(7900, 900)
+script = ExtResource("7_kill")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChinaKillExtension"]
+shape = SubResource("KillExtension")
+
+; === Monedas sección extendida (CoinChina21–36) ===
+; ChinaPlatform1 (6200,440) Y=390
+[node name="CoinChina21" parent="Collectibles" index="23" instance=ExtResource("5_coin")]
+position = Vector2(6050, 540)
+
+[node name="CoinChina22" parent="Collectibles" index="24" instance=ExtResource("5_coin")]
+position = Vector2(6200, 390)
+
+[node name="CoinChina23" parent="Collectibles" index="25" instance=ExtResource("5_coin")]
+position = Vector2(6350, 390)
+
+; ChinaPlatform2 (6600,300) Y=250
+[node name="CoinChina24" parent="Collectibles" index="26" instance=ExtResource("5_coin")]
+position = Vector2(6600, 250)
+
+[node name="CoinChina25" parent="Collectibles" index="27" instance=ExtResource("5_coin")]
+position = Vector2(6800, 540)
+
+; ChinaPlatform3 (7100,440) Y=390
+[node name="CoinChina26" parent="Collectibles" index="28" instance=ExtResource("5_coin")]
+position = Vector2(7000, 390)
+
+[node name="CoinChina27" parent="Collectibles" index="29" instance=ExtResource("5_coin")]
+position = Vector2(7100, 390)
+
+[node name="CoinChina28" parent="Collectibles" index="30" instance=ExtResource("5_coin")]
+position = Vector2(7200, 390)
+
+[node name="CoinChina29" parent="Collectibles" index="31" instance=ExtResource("5_coin")]
+position = Vector2(7450, 540)
+
+; ChinaPlatform4 (7700,300) Y=250
+[node name="CoinChina30" parent="Collectibles" index="32" instance=ExtResource("5_coin")]
+position = Vector2(7700, 250)
+
+[node name="CoinChina31" parent="Collectibles" index="33" instance=ExtResource("5_coin")]
+position = Vector2(7900, 540)
+
+; ChinaPlatform5 (8200,440) Y=390
+[node name="CoinChina32" parent="Collectibles" index="34" instance=ExtResource("5_coin")]
+position = Vector2(8050, 540)
+
+[node name="CoinChina33" parent="Collectibles" index="35" instance=ExtResource("5_coin")]
+position = Vector2(8200, 390)
+
+[node name="CoinChina34" parent="Collectibles" index="36" instance=ExtResource("5_coin")]
+position = Vector2(8350, 390)
+
+[node name="CoinChina35" parent="Collectibles" index="37" instance=ExtResource("5_coin")]
+position = Vector2(8500, 540)
+
+[node name="CoinChina36" parent="Collectibles" index="38" instance=ExtResource("5_coin")]
+position = Vector2(8700, 540)
+
+; === Avión de escape ===
+[node name="EscapeAirplane" parent="." index="42"]
+position = Vector2(8550, 580)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "¿Cuál es el perímetro de un cuadrado de lado 6 cm?"
+options = Array[String](["12 cm", "18 cm", "24 cm", "36 cm"])
+correct_indices = Array[int]([2])
+question_type = 0
+time_limit = 20.0
+feedback_correct = "¡Correcto! El perímetro es 4 × 6 = 24 cm."
+feedback_incorrect = "El perímetro de un cuadrado es 4 veces la medida de su lado: 24 cm."
+geometry_topic = "perímetros"
+difficulty = 2

@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://base_level_scene"]
+
+[ext_resource type="Script" path="res://scripts/levels/base_level.gd" id="1_base_level"]
+[ext_resource type="PackedScene" uid="uid://player_scene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://c6hud0001" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/question_panel.tscn" id="4_question_panel"]
+
+[node name="BaseLevel" type="Node2D"]
+script = ExtResource("1_base_level")
+
+[node name="TileMap" type="TileMapLayer" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(64, 300)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="QuestionPanel" parent="." instance=ExtResource("4_question_panel")]
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="Checkpoint1" type="Area2D" parent="Checkpoints"]
+position = Vector2(500, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Checkpoint1"]
+shape = null
+
+[node name="QuestionTriggers" type="Node2D" parent="."]
+
+[node name="QuestionTrigger1" type="Area2D" parent="QuestionTriggers"]
+position = Vector2(800, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="QuestionTriggers/QuestionTrigger1"]
+shape = null
+
+[node name="QuestionTrigger2" type="Area2D" parent="QuestionTriggers"]
+position = Vector2(1400, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="QuestionTriggers/QuestionTrigger2"]
+shape = null
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="EducationalSigns" type="Node2D" parent="."]
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(2000, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+shape = null

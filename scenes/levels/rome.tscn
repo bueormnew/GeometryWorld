@@ -1,0 +1,343 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/egypt.tscn" id="1_template"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/levels/bg_rome_real.jpg" id="2_background"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rome_humanoid_enemy.tscn" id="3_rome_h"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/lion_enemy.tscn" id="3b_lion"]
+[ext_resource type="PackedScene" path="res://scenes/collectibles/coin.tscn" id="4_coin"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/sand_tile_40.png" id="5_tile"]
+[ext_resource type="Script" path="res://scripts/levels/kill_zone.gd" id="6_kill"]
+
+[sub_resource type="RectangleShape2D" id="GroundExtension"]
+size = Vector2(1600, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformWide"]
+size = Vector2(320, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformSmall"]
+size = Vector2(200, 40)
+
+[sub_resource type="RectangleShape2D" id="PlatformMed"]
+size = Vector2(260, 40)
+
+[sub_resource type="RectangleShape2D" id="KillExtension"]
+size = Vector2(1800, 80)
+
+[node name="Rome" instance=ExtResource("1_template")]
+par_time = 175.0
+level_id = "rome"
+level_name = "Nivel 2"
+country_name = "Roma"
+total_coins = 28
+total_keys = 2
+total_enemies = 8
+total_questions = 2
+music_track_path = "res://assets/audio/music/france.wav"
+
+[node name="BackgroundTexture" parent="BackgroundCanvas" index="0"]
+texture = ExtResource("2_background")
+
+[node name="SolidFloor" parent="." index="0"]
+
+[node name="TileVisual" parent="SolidFloor" index="1"]
+offset_left = -4000.0
+offset_top = -20.0
+offset_right = 4000.0
+offset_bottom = 20.0
+texture = ExtResource("5_tile")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Player" parent="." index="15"]
+position = Vector2(260, 580)
+max_world_x = 7700.0
+
+; === Reposicionar plataformas heredadas de Egypt ===
+[node name="Plat_2A" parent="." index="3"]
+position = Vector2(750, 440)
+
+[node name="Plat_2B" parent="." index="4"]
+position = Vector2(1200, 300)
+
+[node name="Plat_2C" parent="." index="5"]
+position = Vector2(1650, 440)
+
+[node name="Plat_PyramidBase" parent="." index="6"]
+position = Vector2(2400, 440)
+
+[node name="Plat_PyramidMid" parent="." index="7"]
+position = Vector2(2800, 300)
+
+[node name="Plat_PyramidTop" parent="." index="8"]
+position = Vector2(3200, 160)
+
+[node name="Plat_4A" parent="." index="9"]
+position = Vector2(3750, 440)
+
+[node name="Plat_5A" parent="." index="10"]
+position = Vector2(4350, 300)
+
+[node name="Plat_5B" parent="." index="11"]
+position = Vector2(4800, 440)
+
+[node name="Plat_5C" parent="." index="12"]
+position = Vector2(5250, 300)
+
+[node name="Plat_6A" parent="." index="13"]
+position = Vector2(5800, 440)
+
+; === Checkpoints ===
+[node name="Checkpoint1" parent="Checkpoints" index="0"]
+position = Vector2(3500, 580)
+
+[node name="Checkpoint2" parent="Checkpoints" index="1"]
+position = Vector2(5700, 580)
+
+; === Question Activators ===
+[node name="QuestionActivator1" parent="QuestionActivators" index="0"]
+position = Vector2(2100, 580)
+
+[node name="QuestionActivator2" parent="QuestionActivators" index="1"]
+position = Vector2(4950, 580)
+
+; === ENEMIGOS HEREDADOS — reemplazados como leones (override de posición) ===
+; No podemos cambiar el tipo con herencia: usamos los nodos heredados solo para
+; reposicionarlos fuera de la pantalla, y agregamos leones propios.
+[node name="Snake1" parent="Enemies" index="0"]
+position = Vector2(-9999, -9999)
+
+[node name="Mummy1" parent="Enemies" index="1"]
+position = Vector2(-9999, -9999)
+
+[node name="Snake2" parent="Enemies" index="2"]
+position = Vector2(-9999, -9999)
+
+[node name="Mummy2" parent="Enemies" index="3"]
+position = Vector2(-9999, -9999)
+
+; === Humanoides romanos (soldados) ===
+[node name="RomeHumanoid1" parent="Enemies" index="4" instance=ExtResource("3_rome_h")]
+position = Vector2(1000, 580)
+
+[node name="RomeHumanoid2" parent="Enemies" index="5" instance=ExtResource("3_rome_h")]
+position = Vector2(2400, 420)
+patrol_point_a = Vector2(2200, 420)
+patrol_point_b = Vector2(2600, 420)
+
+[node name="RomeHumanoid3" parent="Enemies" index="6" instance=ExtResource("3_rome_h")]
+position = Vector2(3750, 420)
+patrol_point_a = Vector2(3550, 420)
+patrol_point_b = Vector2(3950, 420)
+
+[node name="RomeHumanoid4" parent="Enemies" index="7" instance=ExtResource("3_rome_h")]
+position = Vector2(4500, 580)
+
+[node name="RomeHumanoid5" parent="Enemies" index="8" instance=ExtResource("3_rome_h")]
+position = Vector2(5100, 260)
+patrol_point_a = Vector2(4950, 260)
+patrol_point_b = Vector2(5250, 260)
+
+[node name="RomeHumanoid6" parent="Enemies" index="9" instance=ExtResource("3_rome_h")]
+position = Vector2(5700, 580)
+
+[node name="RomeHumanoid7" parent="Enemies" index="10" instance=ExtResource("3_rome_h")]
+position = Vector2(6350, 420)
+patrol_point_a = Vector2(6150, 420)
+patrol_point_b = Vector2(6550, 420)
+
+[node name="RomeHumanoid8" parent="Enemies" index="11" instance=ExtResource("3_rome_h")]
+position = Vector2(7000, 580)
+
+; === Monedas heredadas — reubicadas sobre las plataformas REALES de Roma ===
+; Suelo Y=580 -> monedas en Y=540. Plat Y=440->moneda Y=400. Y=300->moneda Y=260. Y=160->moneda Y=120.
+[node name="Coin1" parent="Collectibles" index="0"]
+position = Vector2(370, 540)
+
+[node name="Coin2" parent="Collectibles" index="1"]
+position = Vector2(540, 540)
+
+[node name="Coin3" parent="Collectibles" index="2"]
+position = Vector2(750, 400)
+
+[node name="Coin4" parent="Collectibles" index="3"]
+position = Vector2(920, 540)
+
+; Plat_2B (1200,300): Key1 está en 1200,260 → moneda desplazada
+[node name="Coin5" parent="Collectibles" index="4"]
+position = Vector2(1100, 260)
+
+[node name="Coin6" parent="Collectibles" index="5"]
+position = Vector2(1380, 540)
+
+[node name="Coin7" parent="Collectibles" index="6"]
+position = Vector2(1650, 400)
+
+[node name="Coin8" parent="Collectibles" index="7"]
+position = Vector2(1820, 540)
+
+[node name="Coin9" parent="Collectibles" index="8"]
+position = Vector2(2400, 400)
+
+[node name="Coin10" parent="Collectibles" index="9"]
+position = Vector2(2600, 540)
+
+[node name="Coin11" parent="Collectibles" index="10"]
+position = Vector2(2800, 260)
+
+; Plat_PyramidTop (3200,160): SpecialObject está en 3200,120 → moneda desplazada
+[node name="Coin12" parent="Collectibles" index="11"]
+position = Vector2(3080, 120)
+
+[node name="Coin13" parent="Collectibles" index="12"]
+position = Vector2(3500, 540)
+
+[node name="Coin14" parent="Collectibles" index="13"]
+position = Vector2(3750, 400)
+
+[node name="Coin15" parent="Collectibles" index="14"]
+position = Vector2(4050, 540)
+
+[node name="Coin16" parent="Collectibles" index="15"]
+position = Vector2(4350, 260)
+
+[node name="Coin17" parent="Collectibles" index="16"]
+position = Vector2(4800, 400)
+
+[node name="Coin18" parent="Collectibles" index="17"]
+position = Vector2(5000, 540)
+
+; Plat_5C (5250,300): Key2 está en 5250,260 → moneda desplazada
+[node name="Coin19" parent="Collectibles" index="18"]
+position = Vector2(5150, 260)
+
+[node name="Coin20" parent="Collectibles" index="19"]
+position = Vector2(5800, 400)
+
+; === Keys — sobre plataformas altas ===
+[node name="Key1" parent="Collectibles" index="20"]
+position = Vector2(1200, 260)
+
+[node name="Key2" parent="Collectibles" index="21"]
+position = Vector2(5250, 260)
+
+; === Objeto especial — cima más alta ===
+[node name="SpecialObject1" parent="Collectibles" index="22"]
+position = Vector2(3200, 120)
+
+; === Carteles educativos ===
+[node name="Sign1" parent="EducationalSigns" index="0"]
+position = Vector2(420, 580)
+sign_title = "Roma y los arcos"
+sign_content = "Los arcos romanos son semicírculos. El perímetro de un semicírculo es π·r más el diámetro. Roma usó esta forma para construir acueductos."
+
+[node name="Sign2" parent="EducationalSigns" index="1"]
+position = Vector2(3650, 580)
+sign_title = "El Coliseo: una elipse"
+sign_content = "El Coliseo romano tiene forma de elipse. Su área se calcula con π·a·b, donde a y b son los semiejes. La geometría hizo posibles sus magníficas gradas."
+
+[node name="Sign3" parent="EducationalSigns" index="2"]
+position = Vector2(6100, 580)
+sign_title = "Columnas y cilindros"
+sign_content = "Las columnas romanas son cilindros. El volumen de un cilindro es π·r²·h. Calcular el volumen ayudó a los romanos a diseñar estructuras sólidas."
+
+; === Extensión de suelo ===
+[node name="RomeGroundExtension" type="StaticBody2D" parent="."]
+position = Vector2(7200, 600)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RomeGroundExtension"]
+shape = SubResource("GroundExtension")
+
+[node name="TileVisual" type="TextureRect" parent="RomeGroundExtension"]
+offset_left = -800.0
+offset_top = -20.0
+offset_right = 800.0
+offset_bottom = 20.0
+texture = ExtResource("5_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; === Plataformas de la sección extendida ===
+[node name="RomePlatform1" type="StaticBody2D" parent="."]
+position = Vector2(6350, 440)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RomePlatform1"]
+shape = SubResource("PlatformWide")
+
+[node name="TileVisual" type="TextureRect" parent="RomePlatform1"]
+offset_left = -160.0
+offset_top = -20.0
+offset_right = 160.0
+offset_bottom = 20.0
+texture = ExtResource("5_tile")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="RomePlatform2" type="StaticBody2D" parent="."]
+position = Vector2(6800, 300)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RomePlatform2"]
+shape = SubResource("PlatformMed")
+
+[node name="TileVisual" type="TextureRect" parent="RomePlatform2"]
+offset_left = -130.0
+offset_top = -20.0
+offset_right = 130.0
+offset_bottom = 20.0
+texture = ExtResource("5_tile")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="RomePlatform3" type="StaticBody2D" parent="."]
+position = Vector2(7300, 440)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RomePlatform3"]
+shape = SubResource("PlatformSmall")
+
+[node name="TileVisual" type="TextureRect" parent="RomePlatform3"]
+offset_left = -100.0
+offset_top = -20.0
+offset_right = 100.0
+offset_bottom = 20.0
+texture = ExtResource("5_tile")
+expand_mode = 1
+stretch_mode = 1
+
+; === KillZone extendida ===
+[node name="RomeKillExtension" type="Area2D" parent="."]
+position = Vector2(7200, 900)
+script = ExtResource("6_kill")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RomeKillExtension"]
+shape = SubResource("KillExtension")
+
+; === Monedas de la sección extendida ===
+[node name="CoinRome21" parent="Collectibles" index="23" instance=ExtResource("4_coin")]
+position = Vector2(6200, 540)
+
+[node name="CoinRome22" parent="Collectibles" index="24" instance=ExtResource("4_coin")]
+position = Vector2(6350, 400)
+
+[node name="CoinRome23" parent="Collectibles" index="25" instance=ExtResource("4_coin")]
+position = Vector2(6500, 400)
+
+[node name="CoinRome24" parent="Collectibles" index="26" instance=ExtResource("4_coin")]
+position = Vector2(6800, 260)
+
+[node name="CoinRome25" parent="Collectibles" index="27" instance=ExtResource("4_coin")]
+position = Vector2(7000, 540)
+
+[node name="CoinRome26" parent="Collectibles" index="28" instance=ExtResource("4_coin")]
+position = Vector2(7300, 400)
+
+[node name="CoinRome27" parent="Collectibles" index="29" instance=ExtResource("4_coin")]
+position = Vector2(7450, 540)
+
+[node name="CoinRome28" parent="Collectibles" index="30" instance=ExtResource("4_coin")]
+position = Vector2(7550, 540)
+
+[node name="EscapeAirplane" parent="." index="38"]
+position = Vector2(7550, 580)

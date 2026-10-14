@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "¿Cuántas caras triangulares tiene una pirámide de base cuadrada?"
+options = Array[String](["2", "3", "4", "5"])
+correct_indices = Array[int]([2])
+question_type = 0
+time_limit = 25.0
+feedback_correct = "¡Muy bien! Una pirámide de base cuadrada tiene cuatro caras triangulares."
+feedback_incorrect = "La base es un cuadrado y alrededor tiene cuatro caras triangulares."
+geometry_topic = "pirámides y polígonos"
+difficulty = 2

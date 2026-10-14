@@ -1,0 +1,69 @@
+# ==========================================
+# Archivos y secretos de configuración (.env)
+# ==========================================
+.env
+*.env
+.env.*
+server/.env
+server_config.dev.json
+!.env.example
+!server/.env.example
+
+# ==========================================
+# Godot Engine 4.x
+# ==========================================
+.godot/
+*.translation
+
+# ==========================================
+# Binarios y exportaciones del juego
+# ==========================================
+exportación/
+exportacion/
+build/
+dist/
+*.exe
+*.pck
+*.apk
+*.aab
+*.zip
+*.tar.gz
+*.dmg
+*.app
+*.wasm
+*.html
+
+# ==========================================
+# Python / Django (Backend)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+server/env/
+server/venv/
+server/.venv/
+*.sqlite3
+
+# ==========================================
+# Partidas guardadas locales y pruebas
+# ==========================================
+save/*.save
+save/*.dat
+save/slot_*.json
+
+# ==========================================
+# IDEs, Editores y Sistema Operativo
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store

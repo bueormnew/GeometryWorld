@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "¿Cuál es el perímetro de un triángulo equilátero con lados de 6 cm?"
+options = Array[String](["12 cm", "18 cm", "24 cm", "36 cm"])
+correct_indices = Array[int]([1])
+question_type = 0
+time_limit = 20.0
+image = null
+feedback_correct = "¡Muy bien! El perímetro es la suma de todos los lados: 6 + 6 + 6 = 18 cm."
+feedback_incorrect = "Incorrecto. El perímetro de un triángulo equilátero es 3 × lado = 3 × 6 = 18 cm."
+geometry_topic = "cálculo de perímetros"
+difficulty = 2

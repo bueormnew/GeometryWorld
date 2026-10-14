@@ -1,0 +1,87 @@
+[gd_scene load_steps=8 format=3 uid="uid://spider_enemy_scene"]
+
+[ext_resource type="Script" path="res://scripts/enemies/spider_enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/enemy_spider.jpg" id="2_tex"]
+[ext_resource type="Shader" path="res://assets/materials/white_bg_remove.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_spider"]
+shader = ExtResource("3_shader")
+shader_parameter/threshold = 0.85
+shader_parameter/softness = 0.05
+
+[sub_resource type="RectangleShape2D" id="col_main"]
+size = Vector2(48, 44)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_spider"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": true,
+"name": &"patrol",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": true,
+"name": &"chase",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tex")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="det_circle"]
+radius = 180.0
+
+[sub_resource type="RectangleShape2D" id="stomp_rect"]
+size = Vector2(42, 14)
+
+[node name="SpiderEnemy" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("col_main")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -28)
+scale = Vector2(0.046, 0.046)
+material = SubResource("ShaderMat_spider")
+sprite_frames = SubResource("SpriteFrames_spider")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(0, -22)
+shape = SubResource("det_circle")
+
+[node name="StompArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea"]
+position = Vector2(0, -48)
+shape = SubResource("stomp_rect")

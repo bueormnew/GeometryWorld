@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestionResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/question_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+question_text = "El Coliseo romano tiene forma de elipse. Si sus semiejes miden a = 10 m y b = 6 m, ¿cuánto vale π·a·b?"
+options = Array[String](["48π m²", "60π m²", "16π m²", "100π m²"])
+correct_indices = Array[int]([1])
+question_type = 0
+time_limit = 30.0
+image = null
+feedback_correct = "¡Correcto! El área de una elipse es π·a·b = π × 10 × 6 = 60π m²."
+feedback_incorrect = "Incorrecto. El área de una elipse es π·a·b. Con a=10 y b=6 resulta 60π m²."
+geometry_topic = "área de elipses"
+difficulty = 2

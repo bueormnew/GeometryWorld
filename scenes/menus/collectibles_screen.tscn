@@ -1,0 +1,90 @@
+[gd_scene load_steps=5 format=3 uid="uid://ccollectibles001"]
+
+[ext_resource type="Script" path="res://scripts/menus/collectibles_screen.gd" id="1_collectibles"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/menu_background.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_back_normal.png" id="3_back_norm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/btn_back_pressed.png" id="4_back_press"]
+
+[node name="CollectiblesScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_collectibles")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PanelBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -275.0
+offset_right = 450.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="PanelMargin" type="MarginContainer" parent="PanelBackground"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelBackground/PanelMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="PanelBackground/PanelMargin/VBoxContainer"]
+layout_mode = 2
+text = "COLECCIONABLES"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelBackground/PanelMargin/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CollectiblesContainer" type="VBoxContainer" parent="PanelBackground/PanelMargin/VBoxContainer/ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BackButton" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -104.0
+offset_right = 104.0
+offset_bottom = -40.0
+grow_vertical = 0
+texture_normal = ExtResource("3_back_norm")
+texture_pressed = ExtResource("4_back_press")
+ignore_texture_size = true
+stretch_mode = 5
